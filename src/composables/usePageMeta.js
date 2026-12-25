@@ -1,8 +1,8 @@
 import { watchEffect } from 'vue'
+import { SITE_URL } from '@/config/site'
 
-const SITE = 'https://azizjoon.uz'
 // Versioned file name so social networks drop their cached preview.
-const DEFAULT_IMAGE = 'https://azizjoon.uz/og-image-v2.png'
+const DEFAULT_IMAGE = `${SITE_URL}/og-image-v2.png`
 const DEFAULT_IMAGE_SIZE = { width: 1200, height: 630 }
 
 function setMeta(attr, key, content) {
@@ -32,8 +32,8 @@ function setCanonical(href) {
 export function usePageMeta(source) {
   watchEffect(() => {
     const { title, description, path = '/', image, imageSize } = source()
-    const url = `${SITE}${path}`
-    const img = image ? `${SITE}${image}` : DEFAULT_IMAGE
+    const url = `${SITE_URL}${path}`
+    const img = image ? `${SITE_URL}${image}` : DEFAULT_IMAGE
     const size = image ? imageSize : DEFAULT_IMAGE_SIZE
     document.title = title
     setMeta('name', 'description', description)

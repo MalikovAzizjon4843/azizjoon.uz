@@ -1,16 +1,18 @@
-// Generates public/sitemap.xml from src/data/projects.js and sanity-checks
-// the catalog. Runs automatically before `npm run build` (see "prebuild").
+// Generates public/sitemap.xml and public/robots.txt from src/data/projects.js
+// and src/config/site.js, and sanity-checks the catalog. Runs automatically
+// before `npm run build` (see "prebuild").
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { SITE_URL } from '../src/config/site.js'
 import { CATEGORIES, FEATURED_ORDER, LOCALES, STATUSES, projects } from '../src/data/projects.js'
 
-const SITE = 'https://azizjoon.uz'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
 function check() {
   const errors = []
   const seen = new Set()
+  const slugs = new Set(projects.map((p) => p.slug))
   for (const p of projects) {
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug)) errors.push(`${p.slug}: slug must be lowercase a-z, 0-9 and dashes`)
     if (seen.has(p.slug)) errors.push(`${p.slug}: duplicate slug`)
@@ -18,12 +20,25 @@ function check() {
     if (!CATEGORIES.includes(p.category)) errors.push(`${p.slug}: unknown category "${p.category}"`)
     if (!STATUSES.includes(p.status)) errors.push(`${p.slug}: unknown status "${p.status}"`)
     if (p.featured !== FEATURED_ORDER.includes(p.slug)) errors.push(`${p.slug}: "featured" and FEATURED_ORDER disagree`)
+    if (typeof p.brief !== 'boolean') errors.push(`${p.slug}: "brief" must be true or false`)
+    if (!Array.isArray(p.related)) {
+      errors.push(`${p.slug}: "related" must be a list of slugs`)
+    } else {
+      for (const r of p.related) {
+        if (r === p.slug) errors.push(`${p.slug}: "related" lists the project itself`)
+        else if (!slugs.has(r)) errors.push(`${p.slug}: related project "${r}" does not exist`)
+      }
+      if (new Set(p.related).size !== p.related.length) errors.push(`${p.slug}: "related" has duplicates`)
+    }
     for (const l of LOCALES) {
       if (!p.content[l].title) errors.push(`${p.slug}: missing ${l} title`)
     }
     for (const src of [p.cover, ...p.screenshots.map((s) => s.src)].filter(Boolean)) {
       if (!fs.existsSync(path.join(root, 'public', src))) errors.push(`${p.slug}: file not found public${src}`)
     }
+  }
+  for (const slug of FEATURED_ORDER) {
+    if (!slugs.has(slug)) errors.push(`FEATURED_ORDER: project "${slug}" does not exist`)
   }
   if (errors.length) {
     console.error(`projects.js has ${errors.length} problem(s):\n  - ${errors.join('\n  - ')}`)
@@ -32,7 +47,7 @@ function check() {
 }
 
 function url(loc, priority) {
-  return `  <url>\n    <loc>${SITE}${loc}</loc>\n    <priority>${priority}</priority>\n  </url>`
+  return `  <url>\n    <loc>${SITE_URL}${loc}</loc>\n    <priority>${priority}</priority>\n  </url>`
 }
 
 check()
@@ -51,4 +66,5 @@ ${urls.join('\n')}
 `
 
 fs.writeFileSync(path.join(root, 'public/sitemap.xml'), xml)
+fs.writeFileSync(path.join(root, 'public/robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`)
 console.log(`sitemap.xml: ${urls.length} URLs`)

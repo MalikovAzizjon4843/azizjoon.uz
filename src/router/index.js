@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
+import { LANGS, useAppStore } from '@/stores/useAppStore'
 
 const routes = [
   { path: '/', name: 'home', component: HomeView },
@@ -31,6 +32,15 @@ const router = createRouter({
     if (to.path === from.path) return false
     return { top: 0 }
   }
+})
+
+// ?lang=uz|ru|en sets and saves the language, then leaves the URL clean, so
+// language-specific links can be shared without the parameter sticking.
+router.beforeEach((to) => {
+  if (!('lang' in to.query)) return true
+  const { lang, ...query } = to.query
+  if (LANGS.includes(lang)) useAppStore().setLang(lang)
+  return { path: to.path, query, hash: to.hash, replace: true }
 })
 
 export default router

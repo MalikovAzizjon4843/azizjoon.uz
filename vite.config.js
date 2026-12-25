@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { fileURLToPath, URL } from 'node:url'
+import { SITE_URL } from './src/config/site.js'
 
 // Serves api/contact.js during `npm run dev` with the same handler Vercel
 // runs in production. Server-only TELEGRAM_* variables are read from .env*
@@ -36,8 +37,19 @@ function devContactApi() {
   }
 }
 
+// Fills %SITE_URL% in index.html (canonical, Open Graph, JSON-LD).
+function siteUrlHtml() {
+  return {
+    name: 'site-url-html',
+    transformIndexHtml: {
+      order: 'pre',
+      handler: (html) => html.replaceAll('%SITE_URL%', SITE_URL)
+    }
+  }
+}
+
 export default defineConfig({
-  plugins: [vue(), devContactApi()],
+  plugins: [vue(), siteUrlHtml(), devContactApi()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))

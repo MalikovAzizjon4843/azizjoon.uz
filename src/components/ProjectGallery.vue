@@ -1,5 +1,5 @@
 <template>
-  <div v-if="items.length" class="gallery">
+  <div class="gallery">
     <ul class="gallery__grid">
       <li v-for="(shot, i) in items" :key="shot.src">
         <button
@@ -24,13 +24,6 @@
     <ImageLightbox v-if="open !== null" v-model:index="open" :shots="items" @close="close" />
   </div>
 
-  <div v-else class="gallery-empty glass glass--regular">
-    <GemMark class="gallery-empty__gem" />
-    <div>
-      <p class="gallery-empty__title">{{ t('project.shots_soon') }}</p>
-      <p class="gallery-empty__text">{{ t('project.shots_soon_text') }}</p>
-    </div>
-  </div>
 </template>
 
 <script setup>
@@ -38,7 +31,6 @@ import { computed, nextTick, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { SHOT_SIZE } from '@/data/projects'
 import { useProjectText } from '@/composables/useProjects'
-import GemMark from './GemMark.vue'
 import ImageLightbox from './ImageLightbox.vue'
 
 const props = defineProps({
@@ -96,31 +88,5 @@ function close() {
   margin: 10px 6px 0;
   color: var(--muted);
   font-size: 14px;
-}
-
-.gallery-empty {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  padding: 28px 30px;
-  border-radius: 26px;
-}
-
-.gallery-empty__gem {
-  flex: 0 0 56px;
-  width: 56px;
-  height: 56px;
-  opacity: .85;
-}
-
-.gallery-empty__title {
-  margin: 0;
-  font-weight: 700;
-  font-size: 18px;
-}
-
-.gallery-empty__text {
-  margin: 4px 0 0;
-  color: var(--muted);
 }
 </style>

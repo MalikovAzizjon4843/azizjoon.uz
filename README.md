@@ -22,7 +22,8 @@ src/i18n/{uz,ru,en}.json  UI copy
 src/lib/                  Code shared by the browser and the API (form validation)
 src/styles/               Design tokens, glass material, background, base
 public/projects/<slug>/   Project covers and screenshots
-scripts/                  Build helpers (sitemap generation)
+src/config/site.js        Canonical site URL
+scripts/                  Build helpers (sitemap, robots.txt, catalog checks)
 design/                   Design reference (not part of the build)
 ```
 
@@ -36,14 +37,26 @@ To add a project:
 1. Add an object to the list with a unique `slug` (lowercase, `a-z0-9-`), an
    `order`, `category`, `status`, `year` and `stack`.
 2. Fill `content.uz`, `content.ru` and `content.en`. Only `title` is required;
-   empty `problem` / `solution` / `result` / `highlights` are simply not shown.
+   empty `summary` / `problem` / `solution` / `result` / `highlights` are simply
+   not shown. `summary` is one paragraph under the page header.
 3. To show it in the home carousel, set `featured: true` **and** add the slug to
    `FEATURED_ORDER` (that list sets the carousel order).
 4. Create `public/projects/<slug>/` for its images (see below).
 
+Optional fields:
+
+- `category: 'lab'` — experiments; keeps the "personal" list to real products.
+- `related: ['slug', …]` — the "Related projects" block on the project page.
+  Left out, the page shows up to three projects from the same category.
+- `brief: true` — a short project: a smaller card on `/projects` and a compact page.
+
+A project without a `cover` gets a compact glass header instead of a cover
+frame, and a project without `screenshots` has no gallery section. Cards on the
+home carousel and `/projects` show the cover when there is one.
+
 `npm run build` regenerates `public/sitemap.xml` from the catalog first and
-fails if the catalog is inconsistent (duplicate slugs, unknown status, missing
-image files, …). Run `npm run sitemap` to check it on its own.
+fails if the catalog is inconsistent (duplicate slugs, unknown category or
+status, a `related` slug that does not exist, missing image files, …). Run `npm run sitemap` to check it on its own.
 
 Everything in `projects.js` is public. Never add server IP addresses, database
 names, usernames, tokens, clients' phone numbers or emails, internal domains,
@@ -68,6 +81,17 @@ screenshots: [
   data, phone numbers, addresses, internal document numbers and confidential
   amounts. For internal government systems, get permission first; without it,
   show the general interface or a diagram instead.
+
+## Site URL and language links
+
+- `src/config/site.js` exports `SITE_URL` (`https://www.azizjoon.uz`, the host
+  Vercel redirects to). Canonical, Open Graph and JSON-LD tags, the sitemap and
+  `robots.txt` all read it — change the domain there only.
+- `?lang=uz|ru|en` on any page sets and saves the language, then the parameter
+  is removed from the URL. Use it for language-specific links, e.g.
+  `https://www.azizjoon.uz/?lang=en`.
+- The CV is served per language from `public/cv/` (see `resume` in
+  `src/data/portfolio.js`).
 
 ## Development
 

@@ -21,7 +21,3 @@ export function formatPeriod(start, end, { present, monthName }) {
 export function formatYears(years, present) {
   return years.replace(/\bnow\b/, present)
 }
-
-export function cvHref(path) {
-  return encodeURI(path)
-}

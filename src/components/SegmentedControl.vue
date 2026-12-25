@@ -10,7 +10,7 @@
       :aria-pressed="String(o.value === modelValue)"
       @click="emit('update:modelValue', o.value)"
     >
-      {{ o.label }}
+      {{ o.label }}<span v-if="o.count != null" class="segmented__count">{{ o.count }}</span>
     </button>
   </div>
 </template>
@@ -21,7 +21,7 @@ import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 // Glass segmented control with a sliding tinted thumb (same motion as LangSegment).
 const props = defineProps({
   modelValue: { type: String, required: true },
-  options: { type: Array, required: true }, // [{ value, label }]
+  options: { type: Array, required: true }, // [{ value, label, count? }]
   label: { type: String, required: true }
 })
 const emit = defineEmits(['update:modelValue'])
@@ -101,6 +101,13 @@ watch(() => [props.modelValue, props.options], () => nextTick(moveThumb), { deep
   &[aria-pressed="true"] {
     color: #fff;
   }
+}
+
+.segmented__count {
+  margin-left: 6px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  opacity: .7;
 }
 
 @media (max-width: 560px) {

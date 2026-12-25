@@ -8,7 +8,7 @@
     "language": "Language",
     "theme_to_light": "Switch to light theme",
     "theme_to_dark": "Switch to dark theme",
-    "cv": "Open CV in a new tab",
+    "cv": "Download CV (PDF)",
     "sections": "Sections",
     "portrait": "Photo of Azizjon Malikov",
     "gem": "3D logo — drag to spin",
@@ -52,11 +52,33 @@
     "in-progress": "In progress",
     "prototype": "Prototype"
   },
+  "services": {
+    "title": "What I do",
+    "link": "See projects",
+    "items": {
+      "government": {
+        "title": "Government and enterprise systems",
+        "text": "Multi-role, multi-region internal systems: monitoring, registries, reporting, integrations."
+      },
+      "business": {
+        "title": "CRM and POS for business",
+        "text": "Sales, inventory, cash register, payments. From idea to launch, server and domain included."
+      },
+      "web": {
+        "title": "Website, admin panel and Telegram bot",
+        "text": "A multilingual site, a panel to manage content yourself, a bot and a Mini App."
+      }
+    }
+  },
   "work": {
     "title": "Work",
     "sub": "Swipe the cards — {count} of {total} projects.",
     "visit": "Open the site",
     "all": "All projects"
+  },
+  "location": {
+    "tashkent": "Tashkent",
+    "online": "Online"
   },
   "experience": {
     "title": "Experience",
@@ -150,8 +172,6 @@
     "result": "Result",
     "highlights": "Key work",
     "gallery": "Screenshots",
-    "shots_soon": "Screenshots coming soon",
-    "shots_soon_text": "Screenshots with personal data blurred are on their way.",
     "cover_alt": "{title} — cover",
     "shot_alt": "{title} — screenshot {n}",
     "shot_open": "Enlarge screenshot {n}",
@@ -162,6 +182,7 @@
     "counter": "{n} / {total}",
     "prev": "Previous project",
     "next": "Next project",
+    "related": "Related projects",
     "nav": "Project navigation"
   },
   "footer": {
@@ -204,7 +225,8 @@
     "government": "Government",
     "client": "Clients",
     "company": "Texno Dargoh",
-    "personal": "Personal"
+    "personal": "Personal",
+    "lab": "Lab"
   },
   "projects_page": {
     "title": "Projects",

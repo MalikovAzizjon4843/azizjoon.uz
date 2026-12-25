@@ -15,29 +15,38 @@
       </div>
     </div>
 
-    <header class="detail__head">
-      <h1 class="detail__title">{{ text(project, 'title') }}</h1>
-      <p class="detail__tagline">{{ text(project, 'tagline') }}</p>
-      <p v-if="text(project, 'role')" class="detail__role">
-        <span class="detail__label">{{ t('project.role') }}:</span> {{ text(project, 'role') }}
-      </p>
-    </header>
+    <!-- With a cover: open header + cover. Without one: a compact glass header. -->
+    <div class="detail__intro" :class="{ 'detail__intro--card glass glass--regular': !project.cover }">
+      <header class="detail__head">
+        <h1 class="detail__title">{{ text(project, 'title') }}</h1>
+        <p class="detail__tagline">{{ text(project, 'tagline') }}</p>
+        <p v-if="text(project, 'role')" class="detail__role">
+          <span class="detail__label">{{ t('project.role') }}:</span> {{ text(project, 'role') }}
+        </p>
+        <p v-if="text(project, 'summary')" class="detail__summary">{{ text(project, 'summary') }}</p>
+      </header>
 
-    <div v-if="project.stack.length || hasLinks" class="detail__chips">
-      <ul v-if="project.stack.length" class="detail__stack" :aria-label="t('project.stack')">
-        <li v-for="s in project.stack" :key="s" class="tag">{{ s }}</li>
-      </ul>
-      <div v-if="hasLinks" class="detail__links">
-        <a v-if="project.links.live" class="btn btn--tinted glass press" :href="project.links.live" target="_blank" rel="noopener">
-          {{ t('project.live') }} ↗<span class="sr-only"> {{ t('a11y.new_tab') }}</span>
-        </a>
-        <a v-if="project.links.github" class="btn glass press" :href="project.links.github" target="_blank" rel="noopener">
-          {{ t('project.github') }} ↗<span class="sr-only"> {{ t('a11y.new_tab') }}</span>
-        </a>
+      <div v-if="project.stack.length || hasLinks" class="detail__chips">
+        <ul v-if="project.stack.length" class="detail__stack" :aria-label="t('project.stack')">
+          <li v-for="s in project.stack" :key="s" class="tag">{{ s }}</li>
+        </ul>
+        <div v-if="hasLinks" class="detail__links">
+          <a v-if="project.links.live" class="btn btn--tinted glass press" :href="project.links.live" target="_blank" rel="noopener">
+            {{ t('project.live') }} ↗<span class="sr-only"> {{ t('a11y.new_tab') }}</span>
+          </a>
+          <a v-if="project.links.github" class="btn glass press" :href="project.links.github" target="_blank" rel="noopener">
+            {{ t('project.github') }} ↗<span class="sr-only"> {{ t('a11y.new_tab') }}</span>
+          </a>
+        </div>
       </div>
     </div>
 
-    <ProjectCover class="detail__cover" :src="project.cover" :alt="t('project.cover_alt', { title: text(project, 'title') })" />
+    <ProjectCover
+      v-if="project.cover"
+      class="detail__cover"
+      :src="project.cover"
+      :alt="t('project.cover_alt', { title: text(project, 'title') })"
+    />
 
     <div v-if="story.length" class="detail__story">
       <section v-for="s in story" :key="s.key" class="detail__block glass glass--regular">
@@ -55,9 +64,18 @@
       </ul>
     </section>
 
-    <section class="detail__section">
+    <section v-if="project.screenshots.length" class="detail__section">
       <h2 class="detail__h2">{{ t('project.gallery') }}</h2>
       <ProjectGallery :key="project.slug" :project="project" />
+    </section>
+
+    <section v-if="related.length" class="detail__section" aria-labelledby="related-title">
+      <h2 id="related-title" class="detail__h2">{{ t('project.related') }}</h2>
+      <ul class="detail__related">
+        <li v-for="p in related" :key="p.slug">
+          <ProjectCard :project="p" compact />
+        </li>
+      </ul>
     </section>
 
     <nav class="detail__pager" :aria-label="t('project.nav')">
@@ -77,10 +95,11 @@
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { SHOT_SIZE, findProject, projects } from '@/data/projects'
+import { SHOT_SIZE, findProject, projects, relatedProjects } from '@/data/projects'
 import { useProjectText } from '@/composables/useProjects'
 import { usePageMeta } from '@/composables/usePageMeta'
 import NotFound from '@/components/NotFound.vue'
+import ProjectCard from '@/components/ProjectCard.vue'
 import ProjectCover from '@/components/ProjectCover.vue'
 import ProjectGallery from '@/components/ProjectGallery.vue'
 
@@ -96,6 +115,7 @@ const prev = computed(() => projects[(index.value - 1 + projects.length) % proje
 const next = computed(() => projects[(index.value + 1) % projects.length])
 const hasLinks = computed(() => !!(project.value.links.live || project.value.links.github))
 const highlights = computed(() => text(project.value, 'highlights'))
+const related = computed(() => relatedProjects(project.value))
 
 // Problem → Solution → Result; empty parts are skipped entirely.
 const story = computed(() => ['problem', 'solution', 'result']
@@ -153,6 +173,22 @@ usePageMeta(() => project.value
   margin-top: 40px;
 }
 
+// No cover: everything above the story sits in one compact glass block.
+.detail__intro--card {
+  margin-top: 28px;
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: 34px;
+
+  .detail__head {
+    margin-top: 0;
+  }
+
+  .detail__title {
+    font-size: clamp(30px, 4.2vw, 56px);
+    line-height: 1.05;
+  }
+}
+
 .detail__title {
   margin: 0;
   font-weight: 800;
@@ -173,6 +209,12 @@ usePageMeta(() => project.value
 .detail__role {
   margin: 12px 0 0;
   color: var(--muted);
+}
+
+.detail__summary {
+  margin: 16px 0 0;
+  font-size: 17px;
+  max-width: 70ch;
 }
 
 .detail__label {
@@ -268,6 +310,15 @@ usePageMeta(() => project.value
   border-radius: 2px;
   transform: rotate(45deg);
   background: var(--accent);
+}
+
+.detail__related {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
 }
 
 .detail__pager {

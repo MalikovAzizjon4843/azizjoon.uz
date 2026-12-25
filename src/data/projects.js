@@ -7,29 +7,42 @@
 //   slug: 'rais',                     // URL: /projects/rais — lowercase, a-z0-9-
 //   order: 3,                         // position in the catalog (lower first)
 //   featured: true,                   // shown in the home page carousel
-//   category: 'government' | 'company' | 'client' | 'personal',
+//   category: 'government' | 'client' | 'company' | 'personal' | 'lab',
+//                                     // 'lab' = experiments, kept out of "personal"
 //   status: 'live' | 'internal' | 'done' | 'in-progress' | 'prototype',
 //   year: '2023' | '2022 — 2023' | '2023 — now',   // "now" is translated
 //   links: { live: string|null, github: string|null },  // never admin panels
 //   stack: ['Vue 3', 'Spring Boot'],
 //   cover: '/projects/<slug>/cover.webp' | null,
 //   screenshots: [{ src: '/projects/<slug>/01.webp', caption: { uz, ru, en } }],
+//   related: ['mobifone', 'aksesspro'],  // optional: "Related projects" on the page;
+//                                     // left out → up to 3 from the same category
+//   brief: true,                      // optional: a short project — smaller card
+//                                     // and a compact page
 //   content: {
-//     uz: { title, tagline, role, problem, solution, result, highlights: [] },
+//     uz: { title, tagline, role, summary, problem, solution, result, highlights: [] },
 //     ru: { ... },
 //     en: { ... }
 //   }
 // }
 //
+// Only `title` is required. `summary` is one optional paragraph under the page
+// header (the main text of a brief project). A page without a cover gets a
+// compact glass header instead; without screenshots it has no gallery.
+//
 // Never put server IPs, database names, usernames, tokens, client contacts or
 // internal domains here — everything in this file is public.
 
-export const CATEGORIES = ['government', 'client', 'company', 'personal']
+import { SITE_URL } from '../config/site.js'
+
+export const CATEGORIES = ['government', 'client', 'company', 'personal', 'lab']
 export const STATUSES = ['live', 'internal', 'done', 'in-progress', 'prototype']
 export const LOCALES = ['uz', 'ru', 'en']
 
 // Home page carousel order.
-export const FEATURED_ORDER = ['fairtech', 'xt-xarid', 'adizone', 'mana-pochta', 'rtam', 'mobifone', 'vue3-migration']
+export const FEATURED_ORDER = [
+  'fairtech', 'xt-xarid', 'mobifone', 'adizone', 'tashkent-galaxy', 'mana-pochta', 'rtam', 'vue3-migration'
+]
 
 // Screenshot size used for width/height attributes (16:10).
 export const SHOT_SIZE = { width: 1600, height: 1000 }
@@ -108,6 +121,7 @@ const raw = [
         result: 'Lotlar takror kiritilmaydi, tekshiruv natijalari bitta reestrda.',
         highlights: [
           'Lot raqamini oldindan tekshirish (takror saqlashning oldini olish)',
+          "Qo'lda kiritish alohida integratsiya jadvallariga saqlanadi va lot takrorlanishidan himoyalangan",
           "Ichma-ich ma'lumotlar grafini bitta so'rovda saqlash",
           "Apache POI bilan 9 bo'limli Excel eksport",
           'REST/NDJSON integratsiya',
@@ -123,6 +137,7 @@ const raw = [
         result: 'Лоты не дублируются, результаты проверок — в одном реестре.',
         highlights: [
           'Предварительная проверка номера лота (защита от повторного сохранения)',
+          'Ручной ввод сохраняется в отдельные интеграционные таблицы с защитой от дублирования лотов',
           'Сохранение вложенного графа данных одним запросом',
           'Экспорт в Excel из 9 разделов на Apache POI',
           'Интеграция REST/NDJSON',
@@ -138,6 +153,7 @@ const raw = [
         result: 'Lots are never entered twice, and inspection results live in one registry.',
         highlights: [
           'Lot number pre-check to prevent duplicate saves',
+          'Manual entry is saved to dedicated integration tables with duplicate-lot protection',
           'Saving a nested data graph in a single request',
           '9-section Excel export with Apache POI',
           'REST/NDJSON integration',
@@ -197,6 +213,7 @@ const raw = [
     status: 'live',
     year: '2025 — 2026',
     links: { live: 'https://rtam.uz' },
+    cover: '/projects/rtam/cover.webp',
     stack: ['Nuxt 4', 'Vue', 'Spring Boot 3.5', 'Java 17', 'PostgreSQL', 'JWT', 'Flyway', 'Nginx'],
     content: {
       uz: {
@@ -287,6 +304,7 @@ const raw = [
   {
     slug: 'my-fairtech',
     order: 6,
+    brief: true,
     category: 'government',
     status: 'live',
     year: '2024',
@@ -456,6 +474,7 @@ const raw = [
   {
     slug: 'pharm-info',
     order: 11,
+    brief: true,
     category: 'government',
     status: 'internal',
     year: '2024',
@@ -471,6 +490,7 @@ const raw = [
   {
     slug: 'teda-crm',
     order: 20,
+    brief: true,
     category: 'company',
     status: 'done',
     year: '2022 — 2023',
@@ -485,6 +505,7 @@ const raw = [
   {
     slug: 'teda-web',
     order: 21,
+    brief: true,
     category: 'company',
     status: 'live',
     year: '2022 — 2023',
@@ -499,6 +520,7 @@ const raw = [
   {
     slug: 'ibrat',
     order: 22,
+    brief: true,
     category: 'company',
     status: 'live',
     year: '2023',
@@ -520,6 +542,7 @@ const raw = [
     status: 'live',
     year: '2025 — now',
     links: { live: 'https://adizone.uz' },
+    cover: '/projects/adizone/cover.webp',
     stack: ['Spring Boot 3.2', 'Spring Security', 'PostgreSQL', 'Vue 3', 'Next.js', 'Telegram Mini App'],
     content: {
       uz: {
@@ -579,7 +602,7 @@ const raw = [
     category: 'client',
     status: 'live',
     year: '2026',
-    links: { live: 'https://mana-pochta.uz' },
+    links: { live: 'https://manapochta.uz' },
     stack: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Redis', 'Vue 3', 'Nuxt', 'Telegram Bot', 'Docker'],
     content: {
       uz: {
@@ -639,6 +662,7 @@ const raw = [
     links: { live: 'https://mobifone.uz' },
     stack: ['Vue 3', 'Tailwind CSS', 'Spring Boot 3.2', 'PostgreSQL', 'Nginx'],
     cover: '/projects/mobifone/cover.webp',
+    related: ['aksesspro', 'oxun-pro-plus'],
     screenshots: [
       {
         src: '/projects/mobifone/01.webp',
@@ -687,6 +711,7 @@ const raw = [
         tagline: "Telefon aksessuarlari do'koni uchun savdo, ombor va kassa tizimi",
         role: 'Yakka ishlab chiquvchi',
         highlights: [
+          "Shu kod bazasi keyin yana ikki do'kon — AksessPro va Oxun PRO+ uchun moslashtirildi",
           'Bir nechta sotuvchi bilan ishlash, 3 rol (admin, katta sotuvchi, sotuvchi)',
           "Savdo ekrani: nom, kod yoki shtrix-kod bo'yicha qidiruv va savat",
           'Ombor, qaytarish, xarid, chegirmalar, kassa va ish haqi',
@@ -699,6 +724,7 @@ const raw = [
         tagline: 'Продажи, склад и касса для магазина аксессуаров для телефонов',
         role: 'Единственный разработчик',
         highlights: [
+          'Эта же кодовая база позже адаптирована ещё для двух магазинов — AksessPro и Oxun PRO+',
           'Несколько продавцов, 3 роли (админ, старший продавец, продавец)',
           'Экран продаж: поиск по названию, коду или штрихкоду и корзина',
           'Склад, возвраты, закупки, скидки, касса и зарплаты',
@@ -711,6 +737,7 @@ const raw = [
         tagline: 'Sales, inventory and cash register for a phone accessories store',
         role: 'Sole developer',
         highlights: [
+          'The same codebase was later adapted for two more stores — AksessPro and Oxun PRO+',
           'Multiple sellers with 3 roles (admin, senior seller, seller)',
           'Sales screen with search by name, code or barcode, and a cart',
           'Inventory, returns, purchasing, discounts, cash register and payroll',
@@ -721,12 +748,211 @@ const raw = [
     }
   },
   {
-    slug: 'bayk-tourism',
+    slug: 'aksesspro',
     order: 33,
     category: 'client',
     status: 'live',
     year: '2026',
+    links: { live: 'https://www.aksesspro.uz' },
+    stack: ['Vue 3', 'Tailwind CSS', 'Spring Boot 3.2', 'PostgreSQL'],
+    cover: '/projects/aksesspro/cover.webp',
+    related: ['mobifone', 'oxun-pro-plus'],
+    screenshots: [
+      {
+        src: '/projects/aksesspro/01.webp',
+        caption: {
+          uz: "Katalog bo'limlari",
+          ru: 'Разделы каталога',
+          en: 'Catalog sections'
+        }
+      }
+    ],
+    content: {
+      uz: {
+        title: "AksessPro — do'kon CRM va onlayn vitrina",
+        tagline: "Tayyor POS/CRM platformasi ikkinchi do'kon uchun yangi brend ostida",
+        role: 'Yagona dasturchi — moslashtirish, sayt, deploy',
+        problem: "Telefon aksessuarlari do'koniga savdo, ombor va kassani bitta tizimda yuritish hamda xaridorlar uchun katalogli sayt kerak edi. Noldan yozishga vaqt yo'q edi.",
+        solution: "Mobifone uchun yozilgan kod bazasini (mijoz ruxsati bilan) yangi brendga moslab, alohida domen va muhitda ishga tushirdim. Ochiq sayt alohida loyiha sifatida yangi dizaynda qurildi.",
+        result: 'CRM 2026-yil noyabrda ishga tushdi.',
+        highlights: [
+          'Uch tilli interfeys (uz/ru/en)',
+          "Filial va xodimlarni admin o'zi qo'shadi",
+          "Saytda telefon modeli bo'yicha mos tovar qidirish",
+          'Telegram orqali buyurtma'
+        ]
+      },
+      ru: {
+        title: 'AksessPro — CRM магазина и онлайн-витрина',
+        tagline: 'Готовая POS/CRM-платформа под новым брендом для второго магазина',
+        role: 'Единственный разработчик — адаптация, сайт, деплой',
+        problem: 'Магазину аксессуаров нужны были продажи, склад и касса в одной системе и сайт с каталогом для покупателей. Писать с нуля было некогда.',
+        solution: 'Кодовую базу Mobifone (с согласия клиента) адаптировал под новый бренд и запустил на отдельных доменах и окружении. Публичный сайт сделан отдельным проектом в новом дизайне.',
+        result: 'CRM запущена в ноябре 2026 года.',
+        highlights: [
+          'Интерфейс на трёх языках',
+          'Филиалы и сотрудников добавляет сам администратор',
+          'Подбор товаров по модели телефона на сайте',
+          'Заказ через Telegram'
+        ]
+      },
+      en: {
+        title: 'AksessPro — store CRM and online storefront',
+        tagline: 'A proven POS/CRM platform rebranded for a second store',
+        role: 'Sole developer — adaptation, website, deployment',
+        problem: 'A phone-accessories store needed sales, inventory and cash register in one system, plus a catalog site for shoppers — with no time to build from scratch.',
+        solution: "I adapted the Mobifone codebase (with the client's permission) to the new brand and launched it on separate domains and environment. The public site was built as a separate project with a new design.",
+        result: 'The CRM went live in November 2026.',
+        highlights: [
+          'Three-language interface',
+          'Branches and staff are managed by the admin',
+          'Find-by-phone-model search on the site',
+          'Ordering via Telegram'
+        ]
+      }
+    }
+  },
+  {
+    slug: 'oxun-pro-plus',
+    order: 34,
+    category: 'client',
+    status: 'live',
+    year: '2026',
+    links: { live: 'https://oxunproplus.uz' },
+    stack: ['Vue 3', 'Tailwind CSS', 'Spring Boot 3.2', 'PostgreSQL'],
+    cover: '/projects/oxun-pro-plus/cover.webp',
+    related: ['mobifone', 'aksesspro'],
+    screenshots: [
+      {
+        src: '/projects/oxun-pro-plus/01.webp',
+        caption: {
+          uz: 'Mahsulot toifalari',
+          ru: 'Категории товаров',
+          en: 'Product categories'
+        }
+      }
+    ],
+    content: {
+      uz: {
+        title: 'Oxun PRO+ — chakana va optom savdo uchun CRM',
+        tagline: "Platformaning uchinchi do'koni: optom rejimi va telefondan savdo",
+        role: 'Yagona dasturchi',
+        problem: "Do'kon eski tizimda ishlardi, sotuvchilar asosan telefondan savdo qiladi, chakana bilan birga optom narxlar ham kerak edi.",
+        solution: "Platformani yangi brendga moslab, alohida serverga joyladim; eski tizimdan tovarlar Excel orqali ko'chiriladi.",
+        result: 'Sayt va CRM 2026-yil dekabrda ishga tushdi.',
+        highlights: [
+          "Optom rejimi: standart narx tannarx + 5%, admin har tovar uchun o'zgartiradi",
+          "Sotuvchi narxni o'zgartira oladi, lekin tannarxdan pastga emas",
+          "Shtrix-kod qidiruvi: bosh yoki oxirgi raqamlar bo'yicha, skaner bilan",
+          'Tovarlarni Exceldan import',
+          'Telefonga qulay POS'
+        ]
+      },
+      ru: {
+        title: 'Oxun PRO+ — CRM для розницы и опта',
+        tagline: 'Третий магазин на платформе: оптовый режим и продажи с телефона',
+        role: 'Единственный разработчик',
+        problem: 'Магазин работал в старой системе, продавцы оформляют продажи в основном с телефона, а кроме розницы нужны оптовые цены.',
+        solution: 'Адаптировал платформу под новый бренд и развернул на отдельном сервере; товары переносятся из старой системы через Excel.',
+        result: 'Сайт и CRM запущены в декабре 2026 года.',
+        highlights: [
+          'Оптовый режим: цена по умолчанию — себестоимость + 5%, админ меняет по каждому товару',
+          'Продавец может менять цену, но не ниже себестоимости',
+          'Поиск по штрихкоду: по первым или последним цифрам, со сканером',
+          'Импорт товаров из Excel',
+          'POS, удобный на телефоне'
+        ]
+      },
+      en: {
+        title: 'Oxun PRO+ — CRM for retail and wholesale',
+        tagline: "The platform's third store: wholesale mode and phone-first selling",
+        role: 'Sole developer',
+        problem: 'The store ran on an old system, sellers mostly sell from their phones, and wholesale pricing was needed alongside retail.',
+        solution: 'I adapted the platform to the new brand on a dedicated server; products are migrated from the old system via Excel.',
+        result: 'The site and CRM went live in December 2026.',
+        highlights: [
+          'Wholesale mode: default price is cost + 5%, adjustable per product',
+          'Sellers can edit the price, never below cost',
+          'Barcode search by leading or trailing digits, scanner-ready',
+          'Product import from Excel',
+          'Phone-friendly POS'
+        ]
+      }
+    }
+  },
+  {
+    slug: 'tashkent-galaxy',
+    order: 35,
+    featured: true,
+    category: 'client',
+    status: 'live',
+    year: '2026',
+    links: { live: 'https://galaxymfc.uz' },
+    stack: ['TypeScript', 'Next.js', 'React', 'Hono', 'Drizzle ORM', 'PostgreSQL', 'Turborepo', 'GitHub Actions', 'Vercel'],
+    cover: '/projects/tashkent-galaxy/cover.webp',
+    screenshots: [
+      {
+        src: '/projects/tashkent-galaxy/01.webp',
+        caption: {
+          uz: 'Interaktiv stadion sahnasi',
+          ru: 'Интерактивная сцена стадиона',
+          en: 'Interactive stadium scene'
+        }
+      }
+    ],
+    content: {
+      uz: {
+        title: 'Tashkent Galaxy — media futbol klubi sayti',
+        tagline: "Qora-oltin premium dizayn, o'yinlar, yangiliklar va interaktiv stadion sahnasi",
+        role: 'Yagona dasturchi — dizayn, sayt, admin panel, API',
+        problem: "Klubning eski sayti jamoa darajasiga mos emas edi; kontentni klub o'zi boshqara olishi kerak edi.",
+        solution: 'Saytni uch alohida qism sifatida qayta qurdim: ochiq sayt, admin panel va backend API. Deploy GitHub Actions va Vercel orqali avtomatlashtirilgan.',
+        highlights: [
+          "O'yinlar, yangiliklar, jamoa, media, hamkorlar, do'kon bo'limlari",
+          'Bosh sahifada skroll bilan boshqariladigan "Stadionga kiring" sahnasi',
+          'Uch til va tungi/kunduzgi mavzu',
+          "Mavsum statistikasi va to'purarlar",
+          "CI: preview va production deploy, maxfiy kalitlarni skanerlash, admin'dagi o'zgarish saytga yetib borishini tekshiruvchi smoke-test"
+        ]
+      },
+      ru: {
+        title: 'Tashkent Galaxy — сайт медиафутбольного клуба',
+        tagline: 'Премиальный чёрно-золотой дизайн, матчи, новости и интерактивная сцена стадиона',
+        role: 'Единственный разработчик — дизайн, сайт, админ-панель, API',
+        problem: 'Старый сайт клуба не соответствовал уровню команды; клубу нужно было самому управлять контентом.',
+        solution: 'Пересобрал сайт как три отдельных приложения: публичный сайт, админ-панель и backend API. Деплой автоматизирован через GitHub Actions и Vercel.',
+        highlights: [
+          'Разделы: матчи, новости, команда, медиа, партнёры, магазин',
+          'Сцена «Войти на стадион», управляемая скроллом',
+          'Три языка и тёмная/светлая тема',
+          'Статистика сезона и бомбардиры',
+          'CI: preview- и production-деплой, сканирование секретов, smoke-тест доставки изменений из админки на сайт'
+        ]
+      },
+      en: {
+        title: 'Tashkent Galaxy — media football club website',
+        tagline: 'Premium black-and-gold design, fixtures, news and an interactive stadium scene',
+        role: 'Sole developer — design, site, admin panel, API',
+        problem: "The club's old site didn't match the team's level, and the club needed to manage content itself.",
+        solution: 'I rebuilt the site as three separate apps — public site, admin panel and backend API — with deployment automated via GitHub Actions and Vercel.',
+        highlights: [
+          'Fixtures, news, squad, media, partners and shop sections',
+          'A scroll-driven "Enter the stadium" scene on the home page',
+          'Three languages and dark/light theme',
+          'Season statistics and top scorers',
+          'CI: preview and production deploys, secret scanning, a smoke test that an admin change reaches the site'
+        ]
+      }
+    }
+  },
+  {
+    slug: 'bayk-tourism',
+    order: 36,
+    category: 'client',
+    status: 'live',
+    year: '2026',
     links: { live: 'https://bayk-tourism.vercel.app' },
+    cover: '/projects/bayk-tourism/cover.webp',
     stack: ['Nuxt 4', '@nuxt/content', 'i18n', 'Vercel'],
     content: {
       uz: {
@@ -760,7 +986,7 @@ const raw = [
   },
   {
     slug: 'royce',
-    order: 34,
+    order: 37,
     category: 'client',
     status: 'prototype',
     year: '2025',
@@ -798,8 +1024,65 @@ const raw = [
 
   // ─── Personal ────────────────────────────────────────────────────────
   {
-    slug: 'chaqmoq-bot',
+    slug: 'sokin',
     order: 40,
+    category: 'personal',
+    status: 'live',
+    year: '2026',
+    links: { live: 'https://sokin-swart.vercel.app', github: 'https://github.com/MalikovAzizjon4843/sokin' },
+    stack: ['Vanilla JavaScript', 'HTML', 'CSS', 'PWA', 'Service Worker', 'Google Sign-In'],
+    cover: '/projects/sokin/cover.webp',
+    content: {
+      uz: {
+        title: 'Sokin — fokus makon',
+        tagline: 'Pomodoro, vazifalar, musiqa va sahnalar bitta sokin ekranda — bepul',
+        role: 'Muallif va dasturchi',
+        problem: "Men ishlatgan fokus ilovalari pullik bo'lib ketdi.",
+        solution: "O'zim uchun bepul muqobilini yaratdim va uni hammaga ochiq qildim.",
+        highlights: [
+          'Fokus / qisqa tanaffus / uzoq tanaffus taymeri va kunlik maqsad',
+          'Spotify, Yandex Music va YouTube ulanishi',
+          'Fon sahnalari, tabiat ovozlari, zen rejimi',
+          'Vazifalar, eslatmalar va statistika',
+          "Akkauntsiz ishlaydi (ma'lumot brauzerda), Google orqali kirilsa qurilmalar o'rtasida sinxronlanadi",
+          "PWA sifatida o'rnatiladi; uz/ru/en"
+        ]
+      },
+      ru: {
+        title: 'Sokin — пространство для фокуса',
+        tagline: 'Pomodoro, задачи, музыка и сцены на одном спокойном экране — бесплатно',
+        role: 'Автор и разработчик',
+        problem: 'Приложения для фокуса, которыми я пользовался, стали платными.',
+        solution: 'Сделал бесплатную альтернативу для себя и открыл её для всех.',
+        highlights: [
+          'Таймер: фокус, короткий и длинный перерыв, дневная цель',
+          'Подключение Spotify, Yandex Music и YouTube',
+          'Фоновые сцены, звуки природы, дзен-режим',
+          'Задачи, заметки и статистика',
+          'Работает без аккаунта (данные в браузере), со входом через Google синхронизируется между устройствами',
+          'Устанавливается как PWA; uz/ru/en'
+        ]
+      },
+      en: {
+        title: 'Sokin — a focus workspace',
+        tagline: 'Pomodoro, tasks, music and scenes on one calm screen — free',
+        role: 'Author and developer',
+        problem: 'The focus apps I used moved behind a paywall.',
+        solution: 'I built a free alternative for myself and made it public.',
+        highlights: [
+          'Focus, short-break and long-break timer with a daily goal',
+          'Spotify, Yandex Music and YouTube integration',
+          'Background scenes, ambient sounds, zen mode',
+          'Tasks, notes and statistics',
+          'Works without an account (data stays in the browser); Google sign-in syncs across devices',
+          'Installable as a PWA; uz/ru/en'
+        ]
+      }
+    }
+  },
+  {
+    slug: 'chaqmoq-bot',
+    order: 41,
     category: 'personal',
     status: 'live',
     year: '2025',
@@ -842,71 +1125,9 @@ const raw = [
     }
   },
   {
-    slug: 'trading-tools',
-    order: 41,
-    category: 'personal',
-    status: 'done',
-    year: '2025 — 2026',
-    stack: ['MQL5', 'TypeScript', 'Node.js'],
-    content: {
-      uz: {
-        title: 'Algoritmik savdo tadqiqoti',
-        tagline: 'XAUUSD va kripto uchun savdo robotlari va xavf nazorati',
-        highlights: [
-          'MT5 Expert Advisor (XAUUSD) va xavfni cheklovchi qo\'riqchi EA',
-          'TypeScript kripto paper-trading boti: walk-forward va namunadan tashqari testlar',
-          'Xulosa halol qayd etilgan: komissiyalar hisobga olinganda barqaror ustunlik topilmadi'
-        ]
-      },
-      ru: {
-        title: 'Исследование алгоритмической торговли',
-        tagline: 'Торговые роботы и контроль риска для XAUUSD и криптовалют',
-        highlights: [
-          'MT5 Expert Advisor (XAUUSD) и EA-страж, ограничивающий риск',
-          'Бот для бумажной торговли криптой на TypeScript: walk-forward и тесты вне выборки',
-          'Вывод зафиксирован честно: с учётом комиссий устойчивого преимущества не найдено'
-        ]
-      },
-      en: {
-        title: 'Algorithmic trading research',
-        tagline: 'Trading bots and risk control for XAUUSD and crypto',
-        highlights: [
-          'An MT5 Expert Advisor (XAUUSD) and a guard EA that caps risk',
-          'A TypeScript crypto paper-trading bot with walk-forward and out-of-sample tests',
-          'An honest conclusion: after fees, no durable edge was found'
-        ]
-      }
-    }
-  },
-  {
-    slug: 'uzbek-stt',
-    order: 42,
-    category: 'personal',
-    status: 'done',
-    year: '2025',
-    stack: ['JavaScript', 'Transformers.js', 'WebAssembly'],
-    content: {
-      uz: { title: "Oflayn o'zbekcha nutqni matnga aylantirish", tagline: "Whisper modeli to'liq brauzerda, serversiz" },
-      ru: { title: 'Офлайн-распознавание узбекской речи', tagline: 'Модель Whisper полностью в браузере, без сервера' },
-      en: { title: 'Offline Uzbek speech-to-text', tagline: 'The Whisper model running entirely in the browser, no server' }
-    }
-  },
-  {
-    slug: 'flappy-bird',
-    order: 43,
-    category: 'personal',
-    status: 'done',
-    year: '2026',
-    stack: ['Unity', 'C#'],
-    content: {
-      uz: { title: "O'zbekona Flappy Bird", tagline: "Windows va Android uchun o'yin" },
-      ru: { title: 'Flappy Bird по-узбекски', tagline: 'Игра для Windows и Android' },
-      en: { title: 'Uzbek-style Flappy Bird', tagline: 'A game for Windows and Android' }
-    }
-  },
-  {
     slug: 'lumeria',
     order: 44,
+    brief: true,
     category: 'personal',
     status: 'in-progress',
     year: '2026',
@@ -920,10 +1141,11 @@ const raw = [
   {
     slug: 'azizjoon',
     order: 45,
+    brief: true,
     category: 'personal',
     status: 'live',
     year: '2026',
-    links: { live: 'https://azizjoon.uz' },
+    links: { live: SITE_URL },
     stack: ['Vue 3', 'Vite', 'three.js', 'SCSS', 'Vercel Functions'],
     content: {
       uz: { title: 'azizjoon.uz', tagline: 'Shu sayt: Liquid Glass dizayn, 3D logo, 3 til' },
@@ -977,6 +1199,7 @@ const raw = [
   {
     slug: 'gpt-bot',
     order: 47,
+    brief: true,
     category: 'personal',
     status: 'done',
     year: '', // not provided yet
@@ -987,16 +1210,138 @@ const raw = [
       ru: { title: 'GPT Telegram-бот', tagline: 'Telegram-бот для общения с OpenAI GPT' },
       en: { title: 'GPT Telegram bot', tagline: 'A Telegram bot for chatting with OpenAI GPT' }
     }
+  },
+
+  // ─── Lab (experiments) ───────────────────────────────────────────────
+  {
+    slug: 'cobalt-hub',
+    order: 50,
+    brief: true,
+    category: 'lab',
+    status: 'in-progress',
+    year: '2026',
+    stack: ['Kotlin', 'Android', 'Android Auto'],
+    content: {
+      uz: {
+        title: 'Cobalt Hub — Android Auto ilovasi',
+        tagline: "Mashina ekrani uchun o'z audio pleyerim va launcher",
+        role: 'Muallif va dasturchi',
+        highlights: [
+          'AutoPlayer audio ilovasi mashinada ishlayapti',
+          'Ilovalar bitta "Cobalt Hub" ga birlashtirilmoqda'
+        ]
+      },
+      ru: {
+        title: 'Cobalt Hub — приложение для Android Auto',
+        tagline: 'Свой аудиоплеер и лаунчер для экрана автомобиля',
+        role: 'Автор и разработчик',
+        highlights: [
+          'Аудиоприложение AutoPlayer уже работает в машине',
+          'Приложения объединяются в единый Cobalt Hub'
+        ]
+      },
+      en: {
+        title: 'Cobalt Hub — an Android Auto app',
+        tagline: 'My own audio player and launcher for the car screen',
+        role: 'Author and developer',
+        highlights: [
+          'The AutoPlayer audio app already runs in the car',
+          'Apps are being merged into a single Cobalt Hub'
+        ]
+      }
+    }
+  },
+  {
+    slug: 'trading-tools',
+    order: 51,
+    category: 'lab',
+    status: 'done',
+    year: '2025 — 2026',
+    stack: ['MQL5', 'TypeScript', 'Node.js'],
+    content: {
+      uz: {
+        title: 'Algoritmik savdo tadqiqoti',
+        tagline: 'XAUUSD va kripto uchun savdo robotlari va xavf nazorati',
+        highlights: [
+          'MT5 Expert Advisor (XAUUSD) va xavfni cheklovchi qo\'riqchi EA',
+          'TypeScript kripto paper-trading boti: walk-forward va namunadan tashqari testlar',
+          'Xulosa halol qayd etilgan: komissiyalar hisobga olinganda barqaror ustunlik topilmadi'
+        ]
+      },
+      ru: {
+        title: 'Исследование алгоритмической торговли',
+        tagline: 'Торговые роботы и контроль риска для XAUUSD и криптовалют',
+        highlights: [
+          'MT5 Expert Advisor (XAUUSD) и EA-страж, ограничивающий риск',
+          'Бот для бумажной торговли криптой на TypeScript: walk-forward и тесты вне выборки',
+          'Вывод зафиксирован честно: с учётом комиссий устойчивого преимущества не найдено'
+        ]
+      },
+      en: {
+        title: 'Algorithmic trading research',
+        tagline: 'Trading bots and risk control for XAUUSD and crypto',
+        highlights: [
+          'An MT5 Expert Advisor (XAUUSD) and a guard EA that caps risk',
+          'A TypeScript crypto paper-trading bot with walk-forward and out-of-sample tests',
+          'An honest conclusion: after fees, no durable edge was found'
+        ]
+      }
+    }
+  },
+  {
+    slug: 'uzbek-stt',
+    order: 52,
+    brief: true,
+    category: 'lab',
+    status: 'done',
+    year: '2025',
+    stack: ['JavaScript', 'Transformers.js', 'WebAssembly'],
+    content: {
+      uz: { title: "Oflayn o'zbekcha nutqni matnga aylantirish", tagline: "Whisper modeli to'liq brauzerda, serversiz" },
+      ru: { title: 'Офлайн-распознавание узбекской речи', tagline: 'Модель Whisper полностью в браузере, без сервера' },
+      en: { title: 'Offline Uzbek speech-to-text', tagline: 'The Whisper model running entirely in the browser, no server' }
+    }
+  },
+  {
+    slug: 'flappy-bird',
+    order: 53,
+    brief: true,
+    category: 'lab',
+    status: 'done',
+    year: '2026',
+    links: { github: 'https://github.com/MalikovAzizjon4843/Flappy-Bird' },
+    stack: ['Unity', 'C#'],
+    content: {
+      uz: {
+        title: "O'zbekona Flappy Bird",
+        tagline: "Windows va Android uchun o'yin",
+        highlights: ['v1.0.0 — Android APK va Windows build']
+      },
+      ru: {
+        title: 'Flappy Bird по-узбекски',
+        tagline: 'Игра для Windows и Android',
+        highlights: ['v1.0.0 — Android APK и сборка для Windows']
+      },
+      en: {
+        title: 'Uzbek-style Flappy Bird',
+        tagline: 'A game for Windows and Android',
+        highlights: ['v1.0.0 — Android APK and Windows build']
+      }
+    }
   }
 ]
 
-const EMPTY_CONTENT = { title: '', tagline: '', role: '', problem: '', solution: '', result: '', highlights: [] }
+const EMPTY_CONTENT = {
+  title: '', tagline: '', role: '', summary: '', problem: '', solution: '', result: '', highlights: []
+}
 
 function normalize(p) {
   return {
     featured: false,
+    brief: false,
     cover: null,
     screenshots: [],
+    related: [],
     ...p,
     links: { live: null, github: null, ...p.links },
     stack: p.stack || [],
@@ -1014,8 +1359,25 @@ export function findProject(slug) {
   return projects.find((p) => p.slug === slug) || null
 }
 
-// Catalog order for /projects: featured (carousel order) first, then the rest by `order`.
+// Catalog order for /projects: featured (carousel order) first, then the rest by
+// `order`, with brief projects last so their smaller cards share rows.
 export function catalogOrder(list = projects) {
-  const rank = (p) => (p.featured ? FEATURED_ORDER.indexOf(p.slug) : FEATURED_ORDER.length + p.order)
+  const rank = (p) => {
+    if (p.featured) return FEATURED_ORDER.indexOf(p.slug)
+    return FEATURED_ORDER.length + p.order + (p.brief ? 1000 : 0)
+  }
   return [...list].sort((a, b) => rank(a) - rank(b))
 }
+
+// "Related projects" on a project page: the hand-picked `related` list, or up
+// to `limit` other projects from the same category when it is left out.
+export function relatedProjects(project, limit = 3) {
+  if (project.related.length) return project.related.map(findProject).filter(Boolean)
+  return catalogOrder(projects.filter((p) => p.category === project.category && p !== project)).slice(0, limit)
+}
+
+// { all: 27, government: 11, … } for the /projects filter chips.
+export const categoryCounts = projects.reduce(
+  (counts, p) => ({ ...counts, [p.category]: counts[p.category] + 1 }),
+  { all: projects.length, ...Object.fromEntries(CATEGORIES.map((c) => [c, 0])) }
+)

@@ -14,9 +14,8 @@
       <ThemeToggle />
       <a
         class="cv press"
-        :href="cv"
-        target="_blank"
-        rel="noopener"
+        :href="cvUrl"
+        :download="cvFileName"
         :aria-label="t('a11y.cv')"
       >CV</a>
     </div>
@@ -25,16 +24,15 @@
 
 <script setup>
 import { useI18n } from 'vue-i18n'
-import { portfolioData } from '@/data/portfolio'
 import { useRefract } from '@/composables/useGlass'
-import { cvHref } from '@/utils/format'
+import { useCv } from '@/composables/useCv'
 import GemMark from './GemMark.vue'
 import LangSegment from './LangSegment.vue'
 import ThemeToggle from './ThemeToggle.vue'
 
 const { t } = useI18n()
 const refract = useRefract()
-const cv = cvHref(portfolioData.personal.resumePath)
+const { cvUrl, cvFileName } = useCv()
 </script>
 
 <style scoped lang="scss">
