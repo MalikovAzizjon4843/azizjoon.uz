@@ -7,7 +7,12 @@ export const portfolioData = {
     phone: '+998919224843',
     location: 'Toshkent',
     photo: null,
-    resumePath: '/cv/Azizjon Malikov.pdf',
+    // One CV per interface language (see src/composables/useCv.js).
+    resume: {
+      uz: '/cv/Azizjon_Malikov_CV_UZ.pdf',
+      ru: '/cv/Azizjon_Malikov_CV_RU.pdf',
+      en: '/cv/Azizjon_Malikov_CV_EN.pdf'
+    },
     available: true,
     social: {
       github: 'https://github.com/MalikovAzizjon4843',

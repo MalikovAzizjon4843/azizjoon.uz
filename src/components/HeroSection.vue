@@ -12,9 +12,8 @@
       <RouterLink class="btn btn--tinted glass press" :to="{ path: '/', hash: '#work' }">
         {{ t('hero.cta_work') }}
       </RouterLink>
-      <a class="btn glass press" :href="cv" target="_blank" rel="noopener">
+      <a class="btn glass press" :href="cvUrl" :download="cvFileName">
         {{ t('hero.cta_cv') }}
-        <span class="sr-only">{{ t('a11y.new_tab') }}</span>
       </a>
     </div>
   </div>
@@ -23,12 +22,12 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
 import { portfolioData } from '@/data/portfolio'
-import { cvHref } from '@/utils/format'
+import { useCv } from '@/composables/useCv'
 import PortraitBadge from './PortraitBadge.vue'
 
 const { t } = useI18n()
 const personal = portfolioData.personal
-const cv = cvHref(personal.resumePath)
+const { cvUrl, cvFileName } = useCv()
 </script>
 
 <style scoped lang="scss">
