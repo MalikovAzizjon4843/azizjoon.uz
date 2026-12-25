@@ -22,7 +22,8 @@ src/i18n/{uz,ru,en}.json  UI copy
 src/lib/                  Code shared by the browser and the API (form validation)
 src/styles/               Design tokens, glass material, background, base
 public/projects/<slug>/   Project covers and screenshots
-scripts/                  Build helpers (sitemap generation)
+src/config/site.js        Canonical site URL
+scripts/                  Build helpers (sitemap, robots.txt, catalog checks)
 design/                   Design reference (not part of the build)
 ```
 
@@ -80,6 +81,17 @@ screenshots: [
   data, phone numbers, addresses, internal document numbers and confidential
   amounts. For internal government systems, get permission first; without it,
   show the general interface or a diagram instead.
+
+## Site URL and language links
+
+- `src/config/site.js` exports `SITE_URL` (`https://www.azizjoon.uz`, the host
+  Vercel redirects to). Canonical, Open Graph and JSON-LD tags, the sitemap and
+  `robots.txt` all read it — change the domain there only.
+- `?lang=uz|ru|en` on any page sets and saves the language, then the parameter
+  is removed from the URL. Use it for language-specific links, e.g.
+  `https://www.azizjoon.uz/?lang=en`.
+- The CV is served per language from `public/cv/` (see `resume` in
+  `src/data/portfolio.js`).
 
 ## Development
 

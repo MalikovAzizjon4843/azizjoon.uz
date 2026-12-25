@@ -1,11 +1,12 @@
-// Generates public/sitemap.xml from src/data/projects.js and sanity-checks
-// the catalog. Runs automatically before `npm run build` (see "prebuild").
+// Generates public/sitemap.xml and public/robots.txt from src/data/projects.js
+// and src/config/site.js, and sanity-checks the catalog. Runs automatically
+// before `npm run build` (see "prebuild").
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { SITE_URL } from '../src/config/site.js'
 import { CATEGORIES, FEATURED_ORDER, LOCALES, STATUSES, projects } from '../src/data/projects.js'
 
-const SITE = 'https://azizjoon.uz'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
 function check() {
@@ -46,7 +47,7 @@ function check() {
 }
 
 function url(loc, priority) {
-  return `  <url>\n    <loc>${SITE}${loc}</loc>\n    <priority>${priority}</priority>\n  </url>`
+  return `  <url>\n    <loc>${SITE_URL}${loc}</loc>\n    <priority>${priority}</priority>\n  </url>`
 }
 
 check()
@@ -65,4 +66,5 @@ ${urls.join('\n')}
 `
 
 fs.writeFileSync(path.join(root, 'public/sitemap.xml'), xml)
+fs.writeFileSync(path.join(root, 'public/robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`)
 console.log(`sitemap.xml: ${urls.length} URLs`)

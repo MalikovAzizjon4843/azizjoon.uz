@@ -7,14 +7,14 @@
   <meta name="description" content="Azizjon Malikov — Vue.js va Java Spring Boot bilan davlat va biznes uchun enterprise web ilovalar quradigan middle full-stack developer.">
   <meta name="author" content="Azizjon Malikov">
   <meta name="theme-color" content="#051421">
-  <link rel="canonical" href="https://azizjoon.uz/">
+  <link rel="canonical" href="%SITE_URL%/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Azizjon Malikov">
-  <meta property="og:url" content="https://azizjoon.uz/">
+  <meta property="og:url" content="%SITE_URL%/">
   <meta property="og:title" content="Azizjon Malikov — Full-stack developer">
   <meta property="og:description" content="Vue.js va Java Spring Boot bilan davlat va biznes uchun enterprise web ilovalar.">
-  <meta property="og:image" content="https://azizjoon.uz/og-image-v2.png">
+  <meta property="og:image" content="%SITE_URL%/og-image-v2.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Azizjon Malikov — Full-stack developer · Vue.js · Java Spring Boot">
@@ -24,7 +24,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Azizjon Malikov — Full-stack developer">
   <meta name="twitter:description" content="Vue.js va Java Spring Boot bilan davlat va biznes uchun enterprise web ilovalar.">
-  <meta name="twitter:image" content="https://azizjoon.uz/og-image-v2.png">
+  <meta name="twitter:image" content="%SITE_URL%/og-image-v2.png">
 
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -38,10 +38,14 @@
   <!-- Apply the saved theme and language before first paint (no flash). -->
   <script>
     (function () {
-      var d = document.documentElement, t = null, l = null;
+      var d = document.documentElement, t = null, l = null, q = null;
+      function ok(v) { return v === 'uz' || v === 'ru' || v === 'en'; }
       try { t = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) {}
+      // A ?lang=uz|ru|en link wins over the saved language (see src/i18n/index.js).
+      try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+      if (ok(q)) l = q;
       d.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
-      if (l === 'uz' || l === 'ru' || l === 'en') d.setAttribute('lang', l);
+      if (ok(l)) d.setAttribute('lang', l);
     })();
   </script>
 
@@ -51,8 +55,8 @@
       "@type": "Person",
       "name": "Azizjon Malikov",
       "jobTitle": "Full-Stack Developer",
-      "url": "https://azizjoon.uz/",
-      "image": "https://azizjoon.uz/og-image-v2.png",
+      "url": "%SITE_URL%/",
+      "image": "%SITE_URL%/og-image-v2.png",
       "address": { "@type": "PostalAddress", "addressLocality": "Tashkent", "addressCountry": "UZ" },
       "knowsAbout": ["Vue.js", "Java", "Spring Boot", "PostgreSQL"],
       "sameAs": [

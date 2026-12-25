@@ -1,8 +1,8 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import i18n from '@/i18n'
+import i18n, { LANGS } from '@/i18n'
 
-export const LANGS = ['uz', 'ru', 'en']
+export { LANGS }
 const THEME_COLORS = { dark: '#051421', light: '#DCEBF2' }
 // Keys written by the removed multi-version layout system.
 const LEGACY_KEYS = ['version']
@@ -41,8 +41,8 @@ export const useAppStore = defineStore('app', () => {
   function init() {
     try { LEGACY_KEYS.forEach((k) => localStorage.removeItem(k)) } catch { /* ignore */ }
 
-    const savedLang = read('lang')
-    setLang(LANGS.includes(savedLang) ? savedLang : 'uz')
+    // Already resolved from ?lang or storage by the i18n setup; this saves it.
+    setLang(i18n.global.locale.value)
 
     const savedTheme = read('theme')
     setTheme(savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark')

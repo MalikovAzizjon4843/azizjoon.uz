@@ -33,6 +33,8 @@
 // Never put server IPs, database names, usernames, tokens, client contacts or
 // internal domains here — everything in this file is public.
 
+import { SITE_URL } from '../config/site.js'
+
 export const CATEGORIES = ['government', 'client', 'company', 'personal', 'lab']
 export const STATUSES = ['live', 'internal', 'done', 'in-progress', 'prototype']
 export const LOCALES = ['uz', 'ru', 'en']
@@ -1143,7 +1145,7 @@ const raw = [
     category: 'personal',
     status: 'live',
     year: '2026',
-    links: { live: 'https://azizjoon.uz' },
+    links: { live: SITE_URL },
     stack: ['Vue 3', 'Vite', 'three.js', 'SCSS', 'Vercel Functions'],
     content: {
       uz: { title: 'azizjoon.uz', tagline: 'Shu sayt: Liquid Glass dizayn, 3D logo, 3 til' },

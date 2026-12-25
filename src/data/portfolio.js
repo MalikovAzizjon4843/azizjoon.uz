@@ -1,3 +1,5 @@
+import { SITE_URL } from '../config/site.js'
+
 export const portfolioData = {
   personal: {
     name: 'Azizjon',
@@ -20,7 +22,7 @@ export const portfolioData = {
       linkedin: 'https://www.linkedin.com/in/azizjon-malikov',
       telegram: 'https://t.me/Azizjon_Malikov'
     },
-    website: 'https://azizjoon.uz',
+    website: SITE_URL,
     timeZone: 'Asia/Tashkent',
     // Shown in the "Tashkent time" widget as online (Mon–Fri, local time).
     workingHours: { from: 9, to: 19 }
