@@ -552,7 +552,7 @@ const raw = [
     category: 'company',
     status: 'stopped',
     year: '2022 — 2023',
-    links: { live: 'https://www.teda.uz' },
+    links: { live: 'https://teda.uz' },
     stack: ['Java', 'Spring', 'Thymeleaf', 'Telegram Bot API'],
     content: {
       uz: { title: 'teda.uz va Telegram bot', tagline: 'Korporativ sayt va mijozlar bilan aloqa boti' },

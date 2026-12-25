@@ -34,6 +34,9 @@ function check() {
       }
       if (new Set(p.related).size !== p.related.length) errors.push(`${p.slug}: "related" has duplicates`)
     }
+    for (const [kind, href] of Object.entries(p.links)) {
+      if (href && !/^https:\/\/[^\s/]+\.[a-z]{2,}(\/\S*)?$/.test(href)) errors.push(`${p.slug}: ${kind} link must be a full https:// URL`)
+    }
     for (const l of LOCALES) {
       if (!p.content[l].title) errors.push(`${p.slug}: missing ${l} title`)
     }
