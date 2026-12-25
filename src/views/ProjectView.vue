@@ -33,9 +33,8 @@
         <div v-if="hasLinks" class="detail__links">
           <!-- One link: the button and, next to it, the domain it leads to. -->
           <a v-if="project.links.live" class="detail__live" :href="project.links.live" target="_blank" rel="noopener">
-            <span class="btn btn--tinted glass press">{{ t('project.live') }}</span>
-            <span class="detail__domain">{{ domain }} ↗</span>
-            <span class="sr-only"> {{ t('a11y.new_tab') }}</span>
+            <!-- Kept on one line: the spaces separate the words for screen readers. -->
+            <span class="btn btn--tinted glass press">{{ t('project.live') }}</span> <span class="detail__domain">{{ domain }} ↗</span> <span class="sr-only">{{ t('a11y.new_tab') }}</span>
           </a>
           <a v-if="project.links.github" class="btn glass press" :href="project.links.github" target="_blank" rel="noopener">
             {{ t('project.github') }} ↗<span class="sr-only"> {{ t('a11y.new_tab') }}</span>
