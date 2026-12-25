@@ -61,6 +61,17 @@ const raw = [
     status: 'internal',
     year: '2023 — now',
     links: { live: null },
+    cover: '/projects/fairtech/cover.webp',
+    screenshots: [
+      {
+        src: '/projects/fairtech/01.webp',
+        caption: {
+          uz: 'Tizimga kirish: login, E-IMZO va OneID',
+          ru: 'Вход в систему: логин, E-IMZO и OneID',
+          en: 'Sign-in: login, E-IMZO and OneID'
+        }
+      }
+    ],
     stack: ['Java', 'Spring Boot', 'JPA / Hibernate', 'MapStruct', 'PostgreSQL', 'Vue.js', 'Vuetify'],
     content: {
       uz: {
@@ -114,6 +125,18 @@ const raw = [
     category: 'government',
     status: 'internal',
     year: '2024 — now',
+    cover: '/projects/xt-xarid/cover.webp',
+    sampleData: true,
+    screenshots: [
+      {
+        src: '/projects/xt-xarid/01.webp',
+        caption: {
+          uz: 'AI tahlil: qonunbuzilish alomati aniqlanganda ogohlantirish',
+          ru: 'AI-анализ: предупреждение при выявлении признака нарушения',
+          en: 'AI analysis: alert when a violation indicator is detected'
+        }
+      }
+    ],
     stack: ['Java', 'Spring Boot', 'PostgreSQL', 'Apache POI', 'Vue 2', 'Element UI'],
     content: {
       uz: {
@@ -129,7 +152,8 @@ const raw = [
           "Ichma-ich ma'lumotlar grafini bitta so'rovda saqlash",
           "Apache POI bilan 9 bo'limli Excel eksport",
           'REST/NDJSON integratsiya',
-          "Ta'sir chora moduli: ma'muriy protokol, ish qo'zg'atish, bir nechta huquqbuzar va jabrlanuvchi, holat bo'yicha filtrlash"
+          "Ta'sir chora moduli: ma'muriy protokol, ish qo'zg'atish, bir nechta huquqbuzar va jabrlanuvchi, holat bo'yicha filtrlash",
+          "AI tahlil moduli: lotlarni qonunbuzilish shartlari bo'yicha avtomatik tekshiradi (sinov bosqichida)"
         ]
       },
       ru: {
@@ -145,7 +169,8 @@ const raw = [
           'Сохранение вложенного графа данных одним запросом',
           'Экспорт в Excel из 9 разделов на Apache POI',
           'Интеграция REST/NDJSON',
-          'Модуль мер воздействия: административный протокол, возбуждение дела, несколько нарушителей и потерпевших, фильтрация по статусу'
+          'Модуль мер воздействия: административный протокол, возбуждение дела, несколько нарушителей и потерпевших, фильтрация по статусу',
+          'Модуль AI-анализа: автоматическая проверка лотов по условиям нарушений (на этапе тестирования)'
         ]
       },
       en: {
@@ -161,7 +186,8 @@ const raw = [
           'Saving a nested data graph in a single request',
           '9-section Excel export with Apache POI',
           'REST/NDJSON integration',
-          'Enforcement measures module: administrative reports, opening cases, multiple offenders and victims, filtering by status'
+          'Enforcement measures module: administrative reports, opening cases, multiple offenders and victims, filtering by status',
+          'AI analysis module: automatically checks lots against violation conditions (in testing)'
         ]
       }
     }
@@ -730,6 +756,7 @@ const raw = [
     year: '2026',
     links: { live: 'https://manapochta.uz' },
     cover: '/projects/mana-pochta/cover.webp',
+    sampleData: true,
     screenshots: [
       {
         src: '/projects/mana-pochta/01.webp',
@@ -745,6 +772,46 @@ const raw = [
           uz: 'Narx kalkulyatori va punktlar xaritasi',
           ru: 'Калькулятор стоимости и карта пунктов',
           en: 'Price calculator and pickup-point map'
+        }
+      },
+      {
+        src: '/projects/mana-pochta/03.webp',
+        caption: {
+          uz: 'Admin panel: tarmoq xaritasi va filiallar',
+          ru: 'Админ-панель: карта сети и филиалы',
+          en: 'Admin panel: network map and branches'
+        }
+      },
+      {
+        src: '/projects/mana-pochta/04.webp',
+        caption: {
+          uz: 'Admin panel: tariflar matritsasi',
+          ru: 'Админ-панель: матрица тарифов',
+          en: 'Admin panel: tariff matrix'
+        }
+      },
+      {
+        src: '/projects/mana-pochta/05.webp',
+        caption: {
+          uz: 'Punkt ilovasi: bosh sahifa',
+          ru: 'Приложение пункта: главная',
+          en: 'Branch app: dashboard'
+        }
+      },
+      {
+        src: '/projects/mana-pochta/06.webp',
+        caption: {
+          uz: "Punkt ilovasi: jo'natma qabul qilish",
+          ru: 'Приложение пункта: приём отправления',
+          en: 'Branch app: accepting a shipment'
+        }
+      },
+      {
+        src: '/projects/mana-pochta/07.webp',
+        caption: {
+          uz: "Telegram bot: xodimni ulash va CRM'ga kirish kodi",
+          ru: 'Telegram-бот: привязка сотрудника и код входа в CRM',
+          en: 'Telegram bot: staff linking and CRM login code'
         }
       }
     ],
@@ -764,6 +831,8 @@ const raw = [
           'OneID orqali shaxsni tasdiqlash (integratsiya tayyorlangan)',
           'Bosh sahifada skroll bilan boshqariladigan 3D yetkazish sahnasi',
           'Narx kalkulyatori: punktdan punktga yoki eshikkacha',
+          'Uch qism: ochiq sayt, admin panel va punkt xodimlari ilovasi',
+          "CRM'ga Telegram bot orqali bir martalik kod bilan kirish",
           "3 til, qorong'u/yorug' rejim"
         ]
       },
@@ -781,6 +850,8 @@ const raw = [
           'Подтверждение личности через OneID (интеграция подготовлена)',
           '3D-сцена доставки на главной, управляемая скроллом',
           'Калькулятор стоимости: от пункта до пункта или до двери',
+          'Три части: публичный сайт, админ-панель и приложение для сотрудников пунктов',
+          'Вход в CRM по одноразовому коду из Telegram-бота',
           '3 языка, тёмная и светлая темы'
         ]
       },
@@ -798,6 +869,8 @@ const raw = [
           'Identity verification via OneID (integration prepared)',
           'A scroll-driven 3D delivery scene on the home page',
           'Price calculator: point-to-point or to the door',
+          'Three parts: public site, admin panel and a branch-staff app',
+          'CRM sign-in with a one-time code from the Telegram bot',
           '3 languages, dark and light modes'
         ]
       }
