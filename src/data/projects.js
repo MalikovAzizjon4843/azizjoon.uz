@@ -306,16 +306,57 @@ const raw = [
   {
     slug: 'my-fairtech',
     order: 6,
-    brief: true,
     category: 'government',
     status: 'live',
     year: '2024',
     links: { live: 'https://my.fairtech.uz' },
     stack: ['Vue.js', 'SCSS'],
+    cover: '/projects/my-fairtech/cover.webp',
+    related: ['fairtech', 'pharm-info'],
+    screenshots: [
+      {
+        src: '/projects/my-fairtech/01.webp',
+        caption: {
+          uz: "Iste'molchi murojaatlari va interaktiv xizmatlar",
+          ru: 'Обращения потребителей и интерактивные услуги',
+          en: 'Consumer appeals and interactive services'
+        }
+      }
+    ],
     content: {
-      uz: { title: 'my.fairtech.uz', tagline: 'Fuqarolar va tashkilotlar uchun interaktiv xizmatlar platformasi' },
-      ru: { title: 'my.fairtech.uz', tagline: 'Платформа интерактивных услуг для граждан и организаций' },
-      en: { title: 'my.fairtech.uz', tagline: 'Interactive services platform for citizens and organizations' }
+      uz: {
+        title: 'my.fairtech.uz — interaktiv xizmatlar portali',
+        tagline: "Qo'mitaning fuqarolar va tadbirkorlar uchun ochiq onlayn xizmatlari",
+        problem: "Fairtech — faqat xodimlar uchun ichki tizim. Fuqaro va tadbirkorlar murojaat yuborishi va xizmatlardan foydalanishi uchun tashqi, ochiq qism kerak edi.",
+        solution: "my.fairtech.uz — Fairtech'ning tashqi foydalanuvchilarga ochiq qismi: murojaat shu yerda yuboriladi, ichki tizimda ko'rib chiqiladi, natijasi shu yerda kuzatiladi.",
+        highlights: [
+          "Sohalar bo'yicha iste'molchi murojaatlari: kommunal, qurilish, savdo, bank va boshqalar",
+          "Interaktiv xizmatlar: Pharm Info, Fair Price, ko'rsatma ijrosi, onlayn kuzatuv, xizmatni baholash",
+          "Har bir xizmat bo'yicha ochiq statistika"
+        ]
+      },
+      ru: {
+        title: 'my.fairtech.uz — портал интерактивных услуг',
+        tagline: 'Открытые онлайн-услуги комитета для граждан и предпринимателей',
+        problem: 'Fairtech — внутренняя система только для сотрудников. Гражданам и предпринимателям нужна была внешняя, открытая часть для обращений и услуг.',
+        solution: 'my.fairtech.uz — открытая для внешних пользователей часть Fairtech: обращение подаётся здесь, рассматривается во внутренней системе, результат отслеживается здесь же.',
+        highlights: [
+          'Обращения потребителей по сферам: ЖКХ, строительство, торговля, банки и другие',
+          'Интерактивные услуги: Pharm Info, Fair Price, исполнение предписаний, онлайн-отслеживание, оценка услуги',
+          'Открытая статистика по каждой услуге'
+        ]
+      },
+      en: {
+        title: 'my.fairtech.uz — interactive services portal',
+        tagline: "The Committee's public online services for citizens and businesses",
+        problem: 'Fairtech is an internal system for staff only. Citizens and businesses needed a public-facing part to submit appeals and use services.',
+        solution: 'my.fairtech.uz is the public-facing part of Fairtech: appeals are submitted here, processed in the internal system, and tracked here.',
+        highlights: [
+          'Consumer appeals by sector: utilities, construction, retail, banking and more',
+          'Interactive services: Pharm Info, Fair Price, order enforcement, online tracking, service rating',
+          'Public statistics for each service'
+        ]
+      }
     }
   },
   {
