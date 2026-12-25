@@ -9,7 +9,9 @@
 //   featured: true,                   // shown in the home page carousel
 //   category: 'government' | 'client' | 'company' | 'personal' | 'lab',
 //                                     // 'lab' = experiments, kept out of "personal"
-//   status: 'live' | 'internal' | 'done' | 'in-progress' | 'prototype',
+//   status: 'live' | 'internal' | 'done' | 'in-progress' | 'prototype' | 'stopped',
+//                                     // 'stopped' = discontinued: grey label, last in
+//                                     // its category, never featured, year without "now"
 //   year: '2023' | '2022 — 2023' | '2023 — now',   // "now" is translated
 //   links: { live: string|null, github: string|null },  // never admin panels
 //   stack: ['Vue 3', 'Spring Boot'],
@@ -36,7 +38,7 @@
 import { SITE_URL } from '../config/site.js'
 
 export const CATEGORIES = ['government', 'client', 'company', 'personal', 'lab']
-export const STATUSES = ['live', 'internal', 'done', 'in-progress', 'prototype']
+export const STATUSES = ['live', 'internal', 'done', 'in-progress', 'prototype', 'stopped']
 export const LOCALES = ['uz', 'ru', 'en']
 
 // Home page carousel order.
@@ -492,7 +494,7 @@ const raw = [
     order: 20,
     brief: true,
     category: 'company',
-    status: 'done',
+    status: 'stopped',
     year: '2022 — 2023',
     links: { github: 'https://github.com/TEDA-LLC/ourSystem' },
     stack: ['Java', 'Spring', 'PostgreSQL'],
@@ -507,7 +509,7 @@ const raw = [
     order: 21,
     brief: true,
     category: 'company',
-    status: 'live',
+    status: 'stopped',
     year: '2022 — 2023',
     links: { live: 'https://www.teda.uz' },
     stack: ['Java', 'Spring', 'Thymeleaf', 'Telegram Bot API'],
@@ -522,9 +524,8 @@ const raw = [
     order: 22,
     brief: true,
     category: 'company',
-    status: 'live',
+    status: 'stopped',
     year: '2023',
-    links: { live: 'https://ibrat.teda.uz' },
     stack: ['Java', 'Spring', 'Telegram Bot API'],
     content: {
       uz: { title: 'Ibrat Club', tagline: 'Tadbirlarni tashkil qilish platformasi va Telegram bot' },
@@ -949,7 +950,7 @@ const raw = [
     slug: 'bayk-tourism',
     order: 36,
     category: 'client',
-    status: 'live',
+    status: 'stopped',
     year: '2026',
     links: { live: 'https://bayk-tourism.vercel.app' },
     cover: '/projects/bayk-tourism/cover.webp',
@@ -1360,11 +1361,12 @@ export function findProject(slug) {
 }
 
 // Catalog order for /projects: featured (carousel order) first, then the rest by
-// `order`, with brief projects last so their smaller cards share rows.
+// `order`, with brief projects after them so their smaller cards share rows and
+// discontinued projects at the very end (so also last within their category).
 export function catalogOrder(list = projects) {
   const rank = (p) => {
     if (p.featured) return FEATURED_ORDER.indexOf(p.slug)
-    return FEATURED_ORDER.length + p.order + (p.brief ? 1000 : 0)
+    return FEATURED_ORDER.length + p.order + (p.brief ? 1000 : 0) + (p.status === 'stopped' ? 2000 : 0)
   }
   return [...list].sort((a, b) => rank(a) - rank(b))
 }

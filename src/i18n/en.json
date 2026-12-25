@@ -50,7 +50,8 @@
     "internal": "Internal",
     "done": "Done",
     "in-progress": "In progress",
-    "prototype": "Prototype"
+    "prototype": "Prototype",
+    "stopped": "Discontinued"
   },
   "services": {
     "title": "What I do",

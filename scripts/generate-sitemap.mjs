@@ -20,6 +20,10 @@ function check() {
     if (!CATEGORIES.includes(p.category)) errors.push(`${p.slug}: unknown category "${p.category}"`)
     if (!STATUSES.includes(p.status)) errors.push(`${p.slug}: unknown status "${p.status}"`)
     if (p.featured !== FEATURED_ORDER.includes(p.slug)) errors.push(`${p.slug}: "featured" and FEATURED_ORDER disagree`)
+    if (p.status === 'stopped') {
+      if (p.featured) errors.push(`${p.slug}: a stopped project cannot be featured`)
+      if (/\bnow\b/.test(p.year)) errors.push(`${p.slug}: a stopped project cannot run until "now"`)
+    }
     if (typeof p.brief !== 'boolean') errors.push(`${p.slug}: "brief" must be true or false`)
     if (!Array.isArray(p.related)) {
       errors.push(`${p.slug}: "related" must be a list of slugs`)

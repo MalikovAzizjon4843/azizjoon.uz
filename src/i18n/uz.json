@@ -50,7 +50,8 @@
     "internal": "Ichki tizim",
     "done": "Yakunlangan",
     "in-progress": "Jarayonda",
-    "prototype": "Prototip"
+    "prototype": "Prototip",
+    "stopped": "To'xtatilgan"
   },
   "services": {
     "title": "Nima qila olaman",

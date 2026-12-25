@@ -8,7 +8,7 @@
       </RouterLink>
       <div class="detail__meta">
         <span v-if="project.year" class="pill">{{ years(project) }}</span>
-        <span class="pill">{{ t(`status.${project.status}`) }}</span>
+        <span class="pill" :class="{ 'pill--muted': project.status === 'stopped' }">{{ t(`status.${project.status}`) }}</span>
         <RouterLink class="pill detail__cat" :to="{ path: '/projects', query: { category: project.category } }">
           {{ t(`category.${project.category}`) }}
         </RouterLink>

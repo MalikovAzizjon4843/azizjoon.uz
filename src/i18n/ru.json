@@ -50,7 +50,8 @@
     "internal": "Внутренняя система",
     "done": "Завершён",
     "in-progress": "В работе",
-    "prototype": "Прототип"
+    "prototype": "Прототип",
+    "stopped": "Остановлен"
   },
   "services": {
     "title": "Чем могу помочь",

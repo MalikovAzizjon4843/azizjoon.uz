@@ -129,6 +129,11 @@ h2.section-title {
   border-radius: 999px;
   background: var(--g-clear);
   box-shadow: inset 0 0 0 1px var(--g-edge);
+
+  // Neutral grey glass, e.g. the status of a discontinued project.
+  &--muted {
+    color: var(--muted);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
