@@ -78,11 +78,27 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://azizjoon.uz/projects/aksesspro</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://azizjoon.uz/projects/oxun-pro-plus</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://azizjoon.uz/projects/tashkent-galaxy</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://azizjoon.uz/projects/bayk-tourism</loc>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://azizjoon.uz/projects/royce</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://azizjoon.uz/projects/sokin</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -103,6 +119,10 @@
   </url>
   <url>
     <loc>https://azizjoon.uz/projects/gpt-bot</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://azizjoon.uz/projects/cobalt-hub</loc>
     <priority>0.6</priority>
   </url>
   <url>
