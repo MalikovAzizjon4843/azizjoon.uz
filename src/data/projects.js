@@ -17,6 +17,8 @@
 //   stack: ['Vue 3', 'Spring Boot'],
 //   cover: '/projects/<slug>/cover.webp' | null,
 //   screenshots: [{ src: '/projects/<slug>/01.webp', caption: { uz, ru, en } }],
+//   sampleData: true,                 // optional: CRM/admin screenshots show sample
+//                                     // data — adds a note under the gallery
 //   related: ['mobifone', 'aksesspro'],  // optional: "Related projects" on the page;
 //                                     // left out → up to 3 from the same category
 //   brief: true,                      // optional: a short project — smaller card
@@ -216,6 +218,41 @@ const raw = [
     year: '2025 — 2026',
     links: { live: 'https://rtam.uz' },
     cover: '/projects/rtam/cover.webp',
+    sampleData: true,
+    screenshots: [
+      {
+        src: '/projects/rtam/01.webp',
+        caption: {
+          uz: "Xizmat yo'nalishlari",
+          ru: 'Направления услуг',
+          en: 'Service areas'
+        }
+      },
+      {
+        src: '/projects/rtam/02.webp',
+        caption: {
+          uz: 'Sayt telefonda',
+          ru: 'Сайт на телефоне',
+          en: 'The site on mobile'
+        }
+      },
+      {
+        src: '/projects/rtam/03.webp',
+        caption: {
+          uz: 'Admin panel: tashriflar statistikasi',
+          ru: 'Админ-панель: статистика посещений',
+          en: 'Admin panel: visit statistics'
+        }
+      },
+      {
+        src: '/projects/rtam/04.webp',
+        caption: {
+          uz: 'Admin panel: yangiliklar',
+          ru: 'Админ-панель: новости',
+          en: 'Admin panel: news'
+        }
+      }
+    ],
     stack: ['Nuxt 4', 'Vue', 'Spring Boot 3.5', 'Java 17', 'PostgreSQL', 'JWT', 'Flyway', 'Nginx'],
     content: {
       uz: {
@@ -272,6 +309,7 @@ const raw = [
     status: 'live',
     year: '2024',
     links: { live: 'https://quiz.fairtech.uz' },
+    cover: '/projects/quiz-fairtech/cover.webp',
     stack: ['Vue 3', 'Spring Boot', 'PostgreSQL'],
     content: {
       uz: {
@@ -585,6 +623,49 @@ const raw = [
     year: '2025 — now',
     links: { live: 'https://adizone.uz' },
     cover: '/projects/adizone/cover.webp',
+    sampleData: true,
+    screenshots: [
+      {
+        src: '/projects/adizone/01.webp',
+        caption: {
+          uz: "Afzalliklar va o'qish bosqichlari",
+          ru: 'Преимущества и этапы обучения',
+          en: 'Advantages and learning steps'
+        }
+      },
+      {
+        src: '/projects/adizone/02.webp',
+        caption: {
+          uz: 'Sayt telefonda',
+          ru: 'Сайт на телефоне',
+          en: 'The site on mobile'
+        }
+      },
+      {
+        src: '/projects/adizone/03.webp',
+        caption: {
+          uz: 'CRM: bosh sahifa — voronka va undiruv',
+          ru: 'CRM: главная — воронка и сборы',
+          en: 'CRM: dashboard — funnel and collections'
+        }
+      },
+      {
+        src: '/projects/adizone/04.webp',
+        caption: {
+          uz: 'CRM: lidlar kanbani',
+          ru: 'CRM: канбан лидов',
+          en: 'CRM: leads kanban'
+        }
+      },
+      {
+        src: '/projects/adizone/05.webp',
+        caption: {
+          uz: "CRM: o'quvchilar ro'yxati",
+          ru: 'CRM: список учеников',
+          en: 'CRM: student list'
+        }
+      }
+    ],
     stack: ['Spring Boot 3.2', 'Spring Security', 'PostgreSQL', 'Vue 3', 'Next.js', 'Telegram Mini App'],
     content: {
       uz: {
@@ -645,6 +726,25 @@ const raw = [
     status: 'live',
     year: '2026',
     links: { live: 'https://manapochta.uz' },
+    cover: '/projects/mana-pochta/cover.webp',
+    screenshots: [
+      {
+        src: '/projects/mana-pochta/01.webp',
+        caption: {
+          uz: 'Skroll bilan boshqariladigan 3D yetkazish sahnasi',
+          ru: '3D-сцена доставки, управляемая скроллом',
+          en: 'Scroll-driven 3D delivery scene'
+        }
+      },
+      {
+        src: '/projects/mana-pochta/02.webp',
+        caption: {
+          uz: 'Narx kalkulyatori va punktlar xaritasi',
+          ru: 'Калькулятор стоимости и карта пунктов',
+          en: 'Price calculator and pickup-point map'
+        }
+      }
+    ],
     stack: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Redis', 'Vue 3', 'Nuxt', 'Telegram Bot', 'Docker'],
     content: {
       uz: {
@@ -659,6 +759,8 @@ const raw = [
           'Smena, kassa jurnali va ikki imzoli kun yopilishi',
           'SMS va Telegram bildirishnomalari navbat (outbox) orqali',
           'OneID orqali shaxsni tasdiqlash (integratsiya tayyorlangan)',
+          'Bosh sahifada skroll bilan boshqariladigan 3D yetkazish sahnasi',
+          'Narx kalkulyatori: punktdan punktga yoki eshikkacha',
           "3 til, qorong'u/yorug' rejim"
         ]
       },
@@ -674,6 +776,8 @@ const raw = [
           'Смены, кассовый журнал и закрытие дня двумя подписями',
           'SMS- и Telegram-уведомления через очередь (outbox)',
           'Подтверждение личности через OneID (интеграция подготовлена)',
+          '3D-сцена доставки на главной, управляемая скроллом',
+          'Калькулятор стоимости: от пункта до пункта или до двери',
           '3 языка, тёмная и светлая темы'
         ]
       },
@@ -689,6 +793,8 @@ const raw = [
           'Shifts, a cash journal and two-signature day closing',
           'SMS and Telegram notifications through an outbox queue',
           'Identity verification via OneID (integration prepared)',
+          'A scroll-driven 3D delivery scene on the home page',
+          'Price calculator: point-to-point or to the door',
           '3 languages, dark and light modes'
         ]
       }
@@ -704,6 +810,7 @@ const raw = [
     links: { live: 'https://mobifone.uz' },
     stack: ['Vue 3', 'Tailwind CSS', 'Spring Boot 3.2', 'PostgreSQL', 'Nginx'],
     cover: '/projects/mobifone/cover.webp',
+    sampleData: true,
     related: ['aksesspro', 'oxun-pro-plus'],
     screenshots: [
       {
@@ -798,6 +905,7 @@ const raw = [
     links: { live: 'https://www.aksesspro.uz' },
     stack: ['Vue 3', 'Tailwind CSS', 'Spring Boot 3.2', 'PostgreSQL'],
     cover: '/projects/aksesspro/cover.webp',
+    sampleData: true,
     related: ['mobifone', 'oxun-pro-plus'],
     screenshots: [
       {
@@ -806,6 +914,38 @@ const raw = [
           uz: "Katalog bo'limlari",
           ru: 'Разделы каталога',
           en: 'Catalog sections'
+        }
+      },
+      {
+        src: '/projects/aksesspro/02.webp',
+        caption: {
+          uz: 'Yangi kelgan tovarlar',
+          ru: 'Новые поступления',
+          en: 'New arrivals'
+        }
+      },
+      {
+        src: '/projects/aksesspro/03.webp',
+        caption: {
+          uz: 'Sayt telefonda',
+          ru: 'Сайт на телефоне',
+          en: 'The site on mobile'
+        }
+      },
+      {
+        src: '/projects/aksesspro/04.webp',
+        caption: {
+          uz: 'CRM: sotuv ekrani (POS)',
+          ru: 'CRM: экран продажи (POS)',
+          en: 'CRM: point-of-sale screen'
+        }
+      },
+      {
+        src: '/projects/aksesspro/05.webp',
+        caption: {
+          uz: 'CRM: ombor qoldiqlari',
+          ru: 'CRM: остатки склада',
+          en: 'CRM: inventory'
         }
       }
     ],
@@ -863,6 +1003,7 @@ const raw = [
     links: { live: 'https://oxunproplus.uz' },
     stack: ['Vue 3', 'Tailwind CSS', 'Spring Boot 3.2', 'PostgreSQL'],
     cover: '/projects/oxun-pro-plus/cover.webp',
+    sampleData: true,
     related: ['mobifone', 'aksesspro'],
     screenshots: [
       {
@@ -871,6 +1012,38 @@ const raw = [
           uz: 'Mahsulot toifalari',
           ru: 'Категории товаров',
           en: 'Product categories'
+        }
+      },
+      {
+        src: '/projects/oxun-pro-plus/02.webp',
+        caption: {
+          uz: "Optom savdo bo'limi",
+          ru: 'Раздел оптовых продаж',
+          en: 'Wholesale section'
+        }
+      },
+      {
+        src: '/projects/oxun-pro-plus/03.webp',
+        caption: {
+          uz: 'Sayt telefonda',
+          ru: 'Сайт на телефоне',
+          en: 'The site on mobile'
+        }
+      },
+      {
+        src: '/projects/oxun-pro-plus/04.webp',
+        caption: {
+          uz: "CRM: bosh sahifa, oy bo'yicha ko'rsatkichlar",
+          ru: 'CRM: главная, показатели за месяц',
+          en: 'CRM: dashboard, monthly figures'
+        }
+      },
+      {
+        src: '/projects/oxun-pro-plus/05.webp',
+        caption: {
+          uz: 'CRM: sotuv ekrani, optom rejimi tugmasi bilan',
+          ru: 'CRM: экран продажи с переключателем опта',
+          en: 'CRM: POS screen with the wholesale toggle'
         }
       }
     ],
@@ -932,6 +1105,7 @@ const raw = [
     links: { live: 'https://galaxymfc.uz' },
     stack: ['TypeScript', 'Next.js', 'React', 'Hono', 'Drizzle ORM', 'PostgreSQL', 'Turborepo', 'GitHub Actions', 'Vercel'],
     cover: '/projects/tashkent-galaxy/cover.webp',
+    sampleData: true,
     screenshots: [
       {
         src: '/projects/tashkent-galaxy/01.webp',
@@ -939,6 +1113,46 @@ const raw = [
           uz: 'Interaktiv stadion sahnasi',
           ru: 'Интерактивная сцена стадиона',
           en: 'Interactive stadium scene'
+        }
+      },
+      {
+        src: '/projects/tashkent-galaxy/02.webp',
+        caption: {
+          uz: "Yangiliklar bo'limi",
+          ru: 'Раздел новостей',
+          en: 'News section'
+        }
+      },
+      {
+        src: '/projects/tashkent-galaxy/03.webp',
+        caption: {
+          uz: 'Jamoa tarkibi',
+          ru: 'Состав команды',
+          en: 'Squad'
+        }
+      },
+      {
+        src: '/projects/tashkent-galaxy/04.webp',
+        caption: {
+          uz: 'Media sahifasi: YouTube, Instagram, TikTok',
+          ru: 'Страница медиа: YouTube, Instagram, TikTok',
+          en: 'Media page: YouTube, Instagram, TikTok'
+        }
+      },
+      {
+        src: '/projects/tashkent-galaxy/05.webp',
+        caption: {
+          uz: 'Admin panel: bosh sahifa (xabar namunaviy)',
+          ru: 'Админ-панель: главная (сообщение демонстрационное)',
+          en: 'Admin panel: dashboard (sample message)'
+        }
+      },
+      {
+        src: '/projects/tashkent-galaxy/06.webp',
+        caption: {
+          uz: "Admin panel: o'yinlar va natijalar",
+          ru: 'Админ-панель: матчи и результаты',
+          en: 'Admin panel: fixtures and results'
         }
       }
     ],
@@ -995,6 +1209,24 @@ const raw = [
     year: '2026',
     links: { live: 'https://bayk-tourism.vercel.app' },
     cover: '/projects/bayk-tourism/cover.webp',
+    screenshots: [
+      {
+        src: '/projects/bayk-tourism/01.webp',
+        caption: {
+          uz: 'Turlar katalogi',
+          ru: 'Каталог туров',
+          en: 'Tour catalog'
+        }
+      },
+      {
+        src: '/projects/bayk-tourism/02.webp',
+        caption: {
+          uz: 'Sayt telefonda',
+          ru: 'Сайт на телефоне',
+          en: 'The site on mobile'
+        }
+      }
+    ],
     stack: ['Nuxt 4', '@nuxt/content', 'i18n', 'Vercel'],
     content: {
       uz: {
@@ -1074,6 +1306,16 @@ const raw = [
     links: { live: 'https://sokin-swart.vercel.app', github: 'https://github.com/MalikovAzizjon4843/sokin' },
     stack: ['Vanilla JavaScript', 'HTML', 'CSS', 'PWA', 'Service Worker', 'Google Sign-In'],
     cover: '/projects/sokin/cover.webp',
+    screenshots: [
+      {
+        src: '/projects/sokin/01.webp',
+        caption: {
+          uz: 'Statistika paneli',
+          ru: 'Панель статистики',
+          en: 'Statistics panel'
+        }
+      }
+    ],
     content: {
       uz: {
         title: 'Sokin — fokus makon',
@@ -1188,6 +1430,7 @@ const raw = [
     status: 'live',
     year: '2026',
     links: { live: SITE_URL },
+    cover: '/projects/azizjoon/cover.webp',
     stack: ['Vue 3', 'Vite', 'three.js', 'SCSS', 'Vercel Functions'],
     content: {
       uz: { title: 'azizjoon.uz', tagline: 'Shu sayt: Liquid Glass dizayn, 3D logo, 3 til' },
@@ -1383,6 +1626,7 @@ function normalize(p) {
     brief: false,
     cover: null,
     screenshots: [],
+    sampleData: false,
     related: [],
     ...p,
     links: { live: null, github: null, ...p.links },

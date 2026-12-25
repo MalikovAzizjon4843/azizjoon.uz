@@ -70,6 +70,7 @@
     <section v-if="project.screenshots.length" class="detail__section">
       <h2 class="detail__h2">{{ t('project.gallery') }}</h2>
       <ProjectGallery :key="project.slug" :project="project" />
+      <p v-if="project.sampleData" class="detail__note">{{ t('project.sample_data') }}</p>
     </section>
 
     <section v-if="related.length" class="detail__section" aria-labelledby="related-title">
@@ -337,6 +338,12 @@ usePageMeta(() => project.value
   border-radius: 2px;
   transform: rotate(45deg);
   background: var(--accent);
+}
+
+.detail__note {
+  margin: 16px 6px 0;
+  font-size: 13px;
+  color: var(--muted);
 }
 
 .detail__related {

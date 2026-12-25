@@ -172,6 +172,7 @@
     "solution": "Solution",
     "result": "Result",
     "highlights": "Key work",
+    "sample_data": "Data shown in screenshots is sample data.",
     "gallery": "Screenshots",
     "cover_alt": "{title} — cover",
     "shot_alt": "{title} — screenshot {n}",

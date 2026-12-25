@@ -25,6 +25,8 @@ function check() {
       if (/\bnow\b/.test(p.year)) errors.push(`${p.slug}: a stopped project cannot run until "now"`)
     }
     if (typeof p.brief !== 'boolean') errors.push(`${p.slug}: "brief" must be true or false`)
+    if (typeof p.sampleData !== 'boolean') errors.push(`${p.slug}: "sampleData" must be true or false`)
+    if (p.sampleData && !p.screenshots.length) errors.push(`${p.slug}: "sampleData" needs screenshots`)
     if (!Array.isArray(p.related)) {
       errors.push(`${p.slug}: "related" must be a list of slugs`)
     } else {
