@@ -365,6 +365,7 @@ const raw = [
       uz: {
         title: 'my.fairtech.uz — interaktiv xizmatlar portali',
         tagline: "Qo'mitaning fuqarolar va tadbirkorlar uchun ochiq onlayn xizmatlari",
+        role: 'Full-stack dasturchi — jamoa tarkibida frontend va backend modullar',
         problem: "Fairtech — faqat xodimlar uchun ichki tizim. Fuqaro va tadbirkorlar murojaat yuborishi va xizmatlardan foydalanishi uchun tashqi, ochiq qism kerak edi.",
         solution: "my.fairtech.uz — Fairtech'ning tashqi foydalanuvchilarga ochiq qismi: murojaat shu yerda yuboriladi, ichki tizimda ko'rib chiqiladi, natijasi shu yerda kuzatiladi.",
         highlights: [
@@ -376,6 +377,7 @@ const raw = [
       ru: {
         title: 'my.fairtech.uz — портал интерактивных услуг',
         tagline: 'Открытые онлайн-услуги комитета для граждан и предпринимателей',
+        role: 'Full-stack разработчик — модули фронтенда и бэкенда в составе команды',
         problem: 'Fairtech — внутренняя система только для сотрудников. Гражданам и предпринимателям нужна была внешняя, открытая часть для обращений и услуг.',
         solution: 'my.fairtech.uz — открытая для внешних пользователей часть Fairtech: обращение подаётся здесь, рассматривается во внутренней системе, результат отслеживается здесь же.',
         highlights: [
@@ -387,6 +389,7 @@ const raw = [
       en: {
         title: 'my.fairtech.uz — interactive services portal',
         tagline: "The Committee's public online services for citizens and businesses",
+        role: 'Full-stack developer — frontend and backend modules as part of the team',
         problem: 'Fairtech is an internal system for staff only. Citizens and businesses needed a public-facing part to submit appeals and use services.',
         solution: 'my.fairtech.uz is the public-facing part of Fairtech: appeals are submitted here, processed in the internal system, and tracked here.',
         highlights: [
