@@ -49,6 +49,10 @@ Optional fields:
 - `related: ['slug', …]` — the "Related projects" block on the project page.
   Left out, the page shows up to three projects from the same category.
 - `brief: true` — a short project: a smaller card on `/projects` and a compact page.
+- `status: 'stopped'` — a discontinued project: grey status label, listed last
+  in its category, never featured, and its `year` must not end with `now`.
+- `sampleData: true` — the screenshots show sample data (names, phones, amounts
+  replaced); adds a short note under the gallery.
 
 A project without a `cover` gets a compact glass header instead of a cover
 frame, and a project without `screenshots` has no gallery section. Cards on the

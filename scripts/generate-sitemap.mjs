@@ -20,7 +20,13 @@ function check() {
     if (!CATEGORIES.includes(p.category)) errors.push(`${p.slug}: unknown category "${p.category}"`)
     if (!STATUSES.includes(p.status)) errors.push(`${p.slug}: unknown status "${p.status}"`)
     if (p.featured !== FEATURED_ORDER.includes(p.slug)) errors.push(`${p.slug}: "featured" and FEATURED_ORDER disagree`)
+    if (p.status === 'stopped') {
+      if (p.featured) errors.push(`${p.slug}: a stopped project cannot be featured`)
+      if (/\bnow\b/.test(p.year)) errors.push(`${p.slug}: a stopped project cannot run until "now"`)
+    }
     if (typeof p.brief !== 'boolean') errors.push(`${p.slug}: "brief" must be true or false`)
+    if (typeof p.sampleData !== 'boolean') errors.push(`${p.slug}: "sampleData" must be true or false`)
+    if (p.sampleData && !p.screenshots.length) errors.push(`${p.slug}: "sampleData" needs screenshots`)
     if (!Array.isArray(p.related)) {
       errors.push(`${p.slug}: "related" must be a list of slugs`)
     } else {
@@ -29,6 +35,9 @@ function check() {
         else if (!slugs.has(r)) errors.push(`${p.slug}: related project "${r}" does not exist`)
       }
       if (new Set(p.related).size !== p.related.length) errors.push(`${p.slug}: "related" has duplicates`)
+    }
+    for (const [kind, href] of Object.entries(p.links)) {
+      if (href && !/^https:\/\/[^\s/]+\.[a-z]{2,}(\/\S*)?$/.test(href)) errors.push(`${p.slug}: ${kind} link must be a full https:// URL`)
     }
     for (const l of LOCALES) {
       if (!p.content[l].title) errors.push(`${p.slug}: missing ${l} title`)

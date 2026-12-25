@@ -8,7 +8,7 @@
       </RouterLink>
       <div class="detail__meta">
         <span v-if="project.year" class="pill">{{ years(project) }}</span>
-        <span class="pill">{{ t(`status.${project.status}`) }}</span>
+        <span class="pill" :class="{ 'pill--muted': project.status === 'stopped' }">{{ t(`status.${project.status}`) }}</span>
         <RouterLink class="pill detail__cat" :to="{ path: '/projects', query: { category: project.category } }">
           {{ t(`category.${project.category}`) }}
         </RouterLink>
@@ -31,8 +31,10 @@
           <li v-for="s in project.stack" :key="s" class="tag">{{ s }}</li>
         </ul>
         <div v-if="hasLinks" class="detail__links">
-          <a v-if="project.links.live" class="btn btn--tinted glass press" :href="project.links.live" target="_blank" rel="noopener">
-            {{ t('project.live') }} ↗<span class="sr-only"> {{ t('a11y.new_tab') }}</span>
+          <!-- One link: the button and, next to it, the domain it leads to. -->
+          <a v-if="project.links.live" class="detail__live" :href="project.links.live" target="_blank" rel="noopener">
+            <!-- Kept on one line: the spaces separate the words for screen readers. -->
+            <span class="btn btn--tinted glass press">{{ t('project.live') }}</span> <span class="detail__domain">{{ domain }} ↗</span> <span class="sr-only">{{ t('a11y.new_tab') }}</span>
           </a>
           <a v-if="project.links.github" class="btn glass press" :href="project.links.github" target="_blank" rel="noopener">
             {{ t('project.github') }} ↗<span class="sr-only"> {{ t('a11y.new_tab') }}</span>
@@ -67,6 +69,7 @@
     <section v-if="project.screenshots.length" class="detail__section">
       <h2 class="detail__h2">{{ t('project.gallery') }}</h2>
       <ProjectGallery :key="project.slug" :project="project" />
+      <p v-if="project.sampleData" class="detail__note">{{ t('project.sample_data') }}</p>
     </section>
 
     <section v-if="related.length" class="detail__section" aria-labelledby="related-title">
@@ -115,6 +118,8 @@ const prev = computed(() => projects[(index.value - 1 + projects.length) % proje
 const next = computed(() => projects[(index.value + 1) % projects.length])
 const hasLinks = computed(() => !!(project.value.links.live || project.value.links.github))
 const highlights = computed(() => text(project.value, 'highlights'))
+// "https://www.aksesspro.uz" → "aksesspro.uz"
+const domain = computed(() => new URL(project.value.links.live).hostname.replace(/^www\./, ''))
 const related = computed(() => relatedProjects(project.value))
 
 // Problem → Solution → Result; empty parts are skipped entirely.
@@ -246,6 +251,28 @@ usePageMeta(() => project.value
   gap: 10px;
 }
 
+.detail__live {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-right: 8px;
+  border-radius: 999px;
+  text-decoration: none;
+
+  &:hover .detail__domain {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.detail__domain {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
 .detail__cover {
   margin-top: 36px;
 }
@@ -310,6 +337,12 @@ usePageMeta(() => project.value
   border-radius: 2px;
   transform: rotate(45deg);
   background: var(--accent);
+}
+
+.detail__note {
+  margin: 16px 6px 0;
+  font-size: 13px;
+  color: var(--muted);
 }
 
 .detail__related {

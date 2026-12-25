@@ -50,7 +50,8 @@
     "internal": "Внутренняя система",
     "done": "Завершён",
     "in-progress": "В работе",
-    "prototype": "Прототип"
+    "prototype": "Прототип",
+    "stopped": "Остановлен"
   },
   "services": {
     "title": "Чем могу помочь",
@@ -171,6 +172,7 @@
     "solution": "Решение",
     "result": "Результат",
     "highlights": "Ключевые работы",
+    "sample_data": "Данные на скриншотах демонстрационные.",
     "gallery": "Скриншоты",
     "cover_alt": "{title} — обложка",
     "shot_alt": "{title} — скриншот {n}",

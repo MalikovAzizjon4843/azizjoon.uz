@@ -12,7 +12,7 @@
     />
     <div class="card__top">
       <span>{{ years(project) }}</span>
-      <span class="pill">{{ t(`status.${project.status}`) }}</span>
+      <span class="pill" :class="{ 'pill--muted': project.status === 'stopped' }">{{ t(`status.${project.status}`) }}</span>
     </div>
     <component :is="headingTag" class="card__title">
       <RouterLink class="card__link" :to="`/projects/${project.slug}`">{{ text(project, 'title') }}</RouterLink>
