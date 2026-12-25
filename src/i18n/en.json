@@ -52,11 +52,33 @@
     "in-progress": "In progress",
     "prototype": "Prototype"
   },
+  "services": {
+    "title": "What I do",
+    "link": "See projects",
+    "items": {
+      "government": {
+        "title": "Government and enterprise systems",
+        "text": "Multi-role, multi-region internal systems: monitoring, registries, reporting, integrations."
+      },
+      "business": {
+        "title": "CRM and POS for business",
+        "text": "Sales, inventory, cash register, payments. From idea to launch, server and domain included."
+      },
+      "web": {
+        "title": "Website, admin panel and Telegram bot",
+        "text": "A multilingual site, a panel to manage content yourself, a bot and a Mini App."
+      }
+    }
+  },
   "work": {
     "title": "Work",
     "sub": "Swipe the cards — {count} of {total} projects.",
     "visit": "Open the site",
     "all": "All projects"
+  },
+  "location": {
+    "tashkent": "Tashkent",
+    "online": "Online"
   },
   "experience": {
     "title": "Experience",

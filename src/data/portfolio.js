@@ -5,7 +5,8 @@ export const portfolioData = {
     title: 'Middle Full Stack Developer',
     email: 'azizjon.malikovv@gmail.com',
     phone: '+998919224843',
-    location: 'Toshkent',
+    // City keys are translated in i18n under location.<key>.
+    location: 'tashkent',
     photo: null,
     // One CV per interface language (see src/composables/useCv.js).
     resume: {
@@ -31,7 +32,7 @@ export const portfolioData = {
     regions: 14,
     currentCompany: 'RTAM DM',
     currentProjects: ['Fairtech', 'RAIS', 'XT_XARID', 'rtam.uz'],
-    coreStack: ['Vue 3', 'Nuxt 3', 'TypeScript', 'Pinia', 'Java', 'Spring Boot', 'PostgreSQL', 'Docker']
+    coreStack: ['Vue 3', 'Nuxt', 'TypeScript', 'Pinia', 'Java', 'Spring Boot', 'PostgreSQL', 'Docker']
   },
 
   skills: {
@@ -59,7 +60,7 @@ export const portfolioData = {
     {
       key: 'center',
       company: 'RTAM DM',
-      location: 'Toshkent',
+      location: 'tashkent',
       startDate: '2023.07',
       endDate: null,
       bullets: 4,
@@ -68,7 +69,7 @@ export const portfolioData = {
     {
       key: 'texno',
       company: 'Texno Dargoh',
-      location: 'Toshkent',
+      location: 'tashkent',
       startDate: '2022.04',
       endDate: '2023.05',
       bullets: 4,
@@ -79,28 +80,28 @@ export const portfolioData = {
   education: [
     {
       institution: 'education.tuit.name',
-      location: 'Toshkent',
+      location: 'tashkent',
       i18nDegree: 'education.tuit.degree',
       years: '2023 — hozir',
       i18nDetails: 'education.tuit.details'
     },
     {
       institution: 'PDP Academy',
-      location: 'Toshkent',
+      location: 'tashkent',
       i18nDegree: 'education.pdp.degree',
       years: '2021.07 — 2022.03',
       i18nDetails: 'education.pdp.details'
     },
     {
       institution: 'EPAM Systems',
-      location: 'Toshkent',
+      location: 'tashkent',
       i18nDegree: 'education.epam.degree',
       years: '2022.04 — 2022.07',
       i18nDetails: 'education.epam.details'
     },
     {
       institution: 'One Million Uzbek Coders',
-      location: 'Online',
+      location: 'online',
       i18nDegree: 'education.onemillion.degree',
       years: '2020.02',
       i18nDetails: 'education.onemillion.details'

@@ -7,7 +7,7 @@
       <li v-for="job in jobs" :key="job.key" class="timeline__item glass glass--regular">
         <div class="timeline__date">
           <div>{{ period(job) }}</div>
-          <div class="timeline__place">{{ job.location }}</div>
+          <div class="timeline__place">{{ t(`location.${job.location}`) }}</div>
         </div>
         <div>
           <h3 class="timeline__role">{{ t(`experience.jobs.${job.key}.role`) }}</h3>

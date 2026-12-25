@@ -52,11 +52,33 @@
     "in-progress": "Jarayonda",
     "prototype": "Prototip"
   },
+  "services": {
+    "title": "Nima qila olaman",
+    "link": "Loyihalarni ko'rish",
+    "items": {
+      "government": {
+        "title": "Davlat va korporativ tizimlar",
+        "text": "Ko'p rolli, ko'p hududli ichki tizimlar: monitoring, reyestrlar, hisobotlar, tashqi tizimlar bilan integratsiya."
+      },
+      "business": {
+        "title": "Biznes uchun CRM va POS",
+        "text": "Savdo, ombor, kassa, to'lovlar. G'oyadan ishga tushirishgacha, server va domen bilan."
+      },
+      "web": {
+        "title": "Sayt, admin panel va Telegram bot",
+        "text": "Ko'p tilli sayt, kontentni o'zingiz boshqaradigan panel, bot va Mini App."
+      }
+    }
+  },
   "work": {
     "title": "Ishlar",
     "sub": "Kartalarni suring — {total} ta loyihadan {count} tasi.",
     "visit": "Saytni ochish",
     "all": "Barcha loyihalar"
+  },
+  "location": {
+    "tashkent": "Toshkent",
+    "online": "Onlayn"
   },
   "experience": {
     "title": "Tajriba",
