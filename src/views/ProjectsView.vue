@@ -22,7 +22,7 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { CATEGORIES, catalogOrder, projects } from '@/data/projects'
+import { CATEGORIES, catalogOrder, categoryCounts, projects } from '@/data/projects'
 import { usePageMeta } from '@/composables/usePageMeta'
 import ProjectCard from '@/components/ProjectCard.vue'
 import SegmentedControl from '@/components/SegmentedControl.vue'
@@ -39,7 +39,11 @@ const category = computed({
   set: (value) => router.replace({ query: value === 'all' ? {} : { category: value } })
 })
 
-const options = computed(() => FILTERS.map((value) => ({ value, label: t(`category.${value}`) })))
+const options = computed(() => FILTERS.map((value) => ({
+  value,
+  label: t(`category.${value}`),
+  count: categoryCounts[value]
+})))
 
 const visible = computed(() => catalogOrder(
   category.value === 'all' ? projects : projects.filter((p) => p.category === category.value)

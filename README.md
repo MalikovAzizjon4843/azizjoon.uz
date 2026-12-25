@@ -41,9 +41,16 @@ To add a project:
    `FEATURED_ORDER` (that list sets the carousel order).
 4. Create `public/projects/<slug>/` for its images (see below).
 
+Optional fields:
+
+- `category: 'lab'` — experiments; keeps the "personal" list to real products.
+- `related: ['slug', …]` — the "Related projects" block on the project page.
+  Left out, the page shows up to three projects from the same category.
+- `brief: true` — a short project: a smaller card on `/projects` and a compact page.
+
 `npm run build` regenerates `public/sitemap.xml` from the catalog first and
-fails if the catalog is inconsistent (duplicate slugs, unknown status, missing
-image files, …). Run `npm run sitemap` to check it on its own.
+fails if the catalog is inconsistent (duplicate slugs, unknown category or
+status, a `related` slug that does not exist, missing image files, …). Run `npm run sitemap` to check it on its own.
 
 Everything in `projects.js` is public. Never add server IP addresses, database
 names, usernames, tokens, clients' phone numbers or emails, internal domains,

@@ -162,6 +162,7 @@
     "counter": "{n} / {total}",
     "prev": "Предыдущий проект",
     "next": "Следующий проект",
+    "related": "Похожие проекты",
     "nav": "Навигация по проектам"
   },
   "footer": {
@@ -204,7 +205,8 @@
     "government": "Госсистемы",
     "client": "Клиенты",
     "company": "Texno Dargoh",
-    "personal": "Личные"
+    "personal": "Личные",
+    "lab": "Эксперименты"
   },
   "projects_page": {
     "title": "Проекты",

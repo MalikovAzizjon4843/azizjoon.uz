@@ -1,5 +1,5 @@
 <template>
-  <article class="card glass glass--regular">
+  <article class="card glass glass--regular" :class="{ 'card--compact': compact }">
     <div class="card__top">
       <span>{{ years(project) }}</span>
       <span class="pill">{{ t(`status.${project.status}`) }}</span>
@@ -26,7 +26,9 @@ import { useProjectText } from '@/composables/useProjects'
 defineProps({
   project: { type: Object, required: true },
   headingTag: { type: String, default: 'h3' },
-  maxTags: { type: Number, default: 3 }
+  maxTags: { type: Number, default: 3 },
+  // Smaller card: related projects and brief catalog entries.
+  compact: { type: Boolean, default: false }
 })
 
 const { t } = useI18n()
@@ -45,6 +47,26 @@ const { text, years } = useProjectText()
   &:has(.card__link:focus-visible) {
     outline: 2px solid var(--accent-deep);
     outline-offset: 3px;
+  }
+}
+
+.card--compact {
+  padding: 24px;
+  min-height: 0;
+  border-radius: 26px;
+
+  .card__title {
+    margin-top: 16px;
+    font-size: 22px;
+  }
+
+  .card__desc {
+    margin-top: 8px;
+    font-size: 15px;
+  }
+
+  .card__foot {
+    padding-top: 18px;
   }
 }
 
@@ -124,6 +146,14 @@ const { text, years } = useProjectText()
 
   .card__title {
     font-size: 26px;
+  }
+
+  .card--compact {
+    min-height: 0;
+
+    .card__title {
+      font-size: 22px;
+    }
   }
 }
 </style>

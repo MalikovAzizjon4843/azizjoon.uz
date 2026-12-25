@@ -162,6 +162,7 @@
     "counter": "{n} / {total}",
     "prev": "Oldingi loyiha",
     "next": "Keyingi loyiha",
+    "related": "O'xshash loyihalar",
     "nav": "Loyihalar orasida harakat"
   },
   "footer": {
@@ -204,7 +205,8 @@
     "government": "Davlat tizimlari",
     "client": "Mijozlar",
     "company": "Texno Dargoh",
-    "personal": "Shaxsiy"
+    "personal": "Shaxsiy",
+    "lab": "Tajribalar"
   },
   "projects_page": {
     "title": "Loyihalar",

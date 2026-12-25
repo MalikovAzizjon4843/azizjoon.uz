@@ -162,6 +162,7 @@
     "counter": "{n} / {total}",
     "prev": "Previous project",
     "next": "Next project",
+    "related": "Related projects",
     "nav": "Project navigation"
   },
   "footer": {
@@ -204,7 +205,8 @@
     "government": "Government",
     "client": "Clients",
     "company": "Texno Dargoh",
-    "personal": "Personal"
+    "personal": "Personal",
+    "lab": "Lab"
   },
   "projects_page": {
     "title": "Projects",

@@ -60,6 +60,15 @@
       <ProjectGallery :key="project.slug" :project="project" />
     </section>
 
+    <section v-if="related.length" class="detail__section" aria-labelledby="related-title">
+      <h2 id="related-title" class="detail__h2">{{ t('project.related') }}</h2>
+      <ul class="detail__related">
+        <li v-for="p in related" :key="p.slug">
+          <ProjectCard :project="p" compact />
+        </li>
+      </ul>
+    </section>
+
     <nav class="detail__pager" :aria-label="t('project.nav')">
       <RouterLink class="pager glass glass--regular press" :to="`/projects/${prev.slug}`" rel="prev">
         <span class="pager__dir">← {{ t('project.prev') }}</span>
@@ -77,10 +86,11 @@
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { SHOT_SIZE, findProject, projects } from '@/data/projects'
+import { SHOT_SIZE, findProject, projects, relatedProjects } from '@/data/projects'
 import { useProjectText } from '@/composables/useProjects'
 import { usePageMeta } from '@/composables/usePageMeta'
 import NotFound from '@/components/NotFound.vue'
+import ProjectCard from '@/components/ProjectCard.vue'
 import ProjectCover from '@/components/ProjectCover.vue'
 import ProjectGallery from '@/components/ProjectGallery.vue'
 
@@ -96,6 +106,7 @@ const prev = computed(() => projects[(index.value - 1 + projects.length) % proje
 const next = computed(() => projects[(index.value + 1) % projects.length])
 const hasLinks = computed(() => !!(project.value.links.live || project.value.links.github))
 const highlights = computed(() => text(project.value, 'highlights'))
+const related = computed(() => relatedProjects(project.value))
 
 // Problem → Solution → Result; empty parts are skipped entirely.
 const story = computed(() => ['problem', 'solution', 'result']
@@ -268,6 +279,15 @@ usePageMeta(() => project.value
   border-radius: 2px;
   transform: rotate(45deg);
   background: var(--accent);
+}
+
+.detail__related {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
 }
 
 .detail__pager {

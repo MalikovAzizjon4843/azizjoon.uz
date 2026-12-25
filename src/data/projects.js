@@ -7,13 +7,18 @@
 //   slug: 'rais',                     // URL: /projects/rais — lowercase, a-z0-9-
 //   order: 3,                         // position in the catalog (lower first)
 //   featured: true,                   // shown in the home page carousel
-//   category: 'government' | 'company' | 'client' | 'personal',
+//   category: 'government' | 'client' | 'company' | 'personal' | 'lab',
+//                                     // 'lab' = experiments, kept out of "personal"
 //   status: 'live' | 'internal' | 'done' | 'in-progress' | 'prototype',
 //   year: '2023' | '2022 — 2023' | '2023 — now',   // "now" is translated
 //   links: { live: string|null, github: string|null },  // never admin panels
 //   stack: ['Vue 3', 'Spring Boot'],
 //   cover: '/projects/<slug>/cover.webp' | null,
 //   screenshots: [{ src: '/projects/<slug>/01.webp', caption: { uz, ru, en } }],
+//   related: ['mobifone', 'aksesspro'],  // optional: "Related projects" on the page;
+//                                     // left out → up to 3 from the same category
+//   brief: true,                      // optional: a short project — smaller card
+//                                     // and a compact page
 //   content: {
 //     uz: { title, tagline, role, problem, solution, result, highlights: [] },
 //     ru: { ... },
@@ -24,7 +29,7 @@
 // Never put server IPs, database names, usernames, tokens, client contacts or
 // internal domains here — everything in this file is public.
 
-export const CATEGORIES = ['government', 'client', 'company', 'personal']
+export const CATEGORIES = ['government', 'client', 'company', 'personal', 'lab']
 export const STATUSES = ['live', 'internal', 'done', 'in-progress', 'prototype']
 export const LOCALES = ['uz', 'ru', 'en']
 
@@ -842,69 +847,6 @@ const raw = [
     }
   },
   {
-    slug: 'trading-tools',
-    order: 41,
-    category: 'personal',
-    status: 'done',
-    year: '2025 — 2026',
-    stack: ['MQL5', 'TypeScript', 'Node.js'],
-    content: {
-      uz: {
-        title: 'Algoritmik savdo tadqiqoti',
-        tagline: 'XAUUSD va kripto uchun savdo robotlari va xavf nazorati',
-        highlights: [
-          'MT5 Expert Advisor (XAUUSD) va xavfni cheklovchi qo\'riqchi EA',
-          'TypeScript kripto paper-trading boti: walk-forward va namunadan tashqari testlar',
-          'Xulosa halol qayd etilgan: komissiyalar hisobga olinganda barqaror ustunlik topilmadi'
-        ]
-      },
-      ru: {
-        title: 'Исследование алгоритмической торговли',
-        tagline: 'Торговые роботы и контроль риска для XAUUSD и криптовалют',
-        highlights: [
-          'MT5 Expert Advisor (XAUUSD) и EA-страж, ограничивающий риск',
-          'Бот для бумажной торговли криптой на TypeScript: walk-forward и тесты вне выборки',
-          'Вывод зафиксирован честно: с учётом комиссий устойчивого преимущества не найдено'
-        ]
-      },
-      en: {
-        title: 'Algorithmic trading research',
-        tagline: 'Trading bots and risk control for XAUUSD and crypto',
-        highlights: [
-          'An MT5 Expert Advisor (XAUUSD) and a guard EA that caps risk',
-          'A TypeScript crypto paper-trading bot with walk-forward and out-of-sample tests',
-          'An honest conclusion: after fees, no durable edge was found'
-        ]
-      }
-    }
-  },
-  {
-    slug: 'uzbek-stt',
-    order: 42,
-    category: 'personal',
-    status: 'done',
-    year: '2025',
-    stack: ['JavaScript', 'Transformers.js', 'WebAssembly'],
-    content: {
-      uz: { title: "Oflayn o'zbekcha nutqni matnga aylantirish", tagline: "Whisper modeli to'liq brauzerda, serversiz" },
-      ru: { title: 'Офлайн-распознавание узбекской речи', tagline: 'Модель Whisper полностью в браузере, без сервера' },
-      en: { title: 'Offline Uzbek speech-to-text', tagline: 'The Whisper model running entirely in the browser, no server' }
-    }
-  },
-  {
-    slug: 'flappy-bird',
-    order: 43,
-    category: 'personal',
-    status: 'done',
-    year: '2026',
-    stack: ['Unity', 'C#'],
-    content: {
-      uz: { title: "O'zbekona Flappy Bird", tagline: "Windows va Android uchun o'yin" },
-      ru: { title: 'Flappy Bird по-узбекски', tagline: 'Игра для Windows и Android' },
-      en: { title: 'Uzbek-style Flappy Bird', tagline: 'A game for Windows and Android' }
-    }
-  },
-  {
     slug: 'lumeria',
     order: 44,
     category: 'personal',
@@ -987,6 +929,71 @@ const raw = [
       ru: { title: 'GPT Telegram-бот', tagline: 'Telegram-бот для общения с OpenAI GPT' },
       en: { title: 'GPT Telegram bot', tagline: 'A Telegram bot for chatting with OpenAI GPT' }
     }
+  },
+
+  // ─── Lab (experiments) ───────────────────────────────────────────────
+  {
+    slug: 'trading-tools',
+    order: 51,
+    category: 'lab',
+    status: 'done',
+    year: '2025 — 2026',
+    stack: ['MQL5', 'TypeScript', 'Node.js'],
+    content: {
+      uz: {
+        title: 'Algoritmik savdo tadqiqoti',
+        tagline: 'XAUUSD va kripto uchun savdo robotlari va xavf nazorati',
+        highlights: [
+          'MT5 Expert Advisor (XAUUSD) va xavfni cheklovchi qo\'riqchi EA',
+          'TypeScript kripto paper-trading boti: walk-forward va namunadan tashqari testlar',
+          'Xulosa halol qayd etilgan: komissiyalar hisobga olinganda barqaror ustunlik topilmadi'
+        ]
+      },
+      ru: {
+        title: 'Исследование алгоритмической торговли',
+        tagline: 'Торговые роботы и контроль риска для XAUUSD и криптовалют',
+        highlights: [
+          'MT5 Expert Advisor (XAUUSD) и EA-страж, ограничивающий риск',
+          'Бот для бумажной торговли криптой на TypeScript: walk-forward и тесты вне выборки',
+          'Вывод зафиксирован честно: с учётом комиссий устойчивого преимущества не найдено'
+        ]
+      },
+      en: {
+        title: 'Algorithmic trading research',
+        tagline: 'Trading bots and risk control for XAUUSD and crypto',
+        highlights: [
+          'An MT5 Expert Advisor (XAUUSD) and a guard EA that caps risk',
+          'A TypeScript crypto paper-trading bot with walk-forward and out-of-sample tests',
+          'An honest conclusion: after fees, no durable edge was found'
+        ]
+      }
+    }
+  },
+  {
+    slug: 'uzbek-stt',
+    order: 52,
+    category: 'lab',
+    status: 'done',
+    year: '2025',
+    stack: ['JavaScript', 'Transformers.js', 'WebAssembly'],
+    content: {
+      uz: { title: "Oflayn o'zbekcha nutqni matnga aylantirish", tagline: "Whisper modeli to'liq brauzerda, serversiz" },
+      ru: { title: 'Офлайн-распознавание узбекской речи', tagline: 'Модель Whisper полностью в браузере, без сервера' },
+      en: { title: 'Offline Uzbek speech-to-text', tagline: 'The Whisper model running entirely in the browser, no server' }
+    }
+  },
+  {
+    slug: 'flappy-bird',
+    order: 53,
+    category: 'lab',
+    status: 'done',
+    year: '2026',
+    stack: ['Unity', 'C#'],
+    content: {
+      uz: { title: "O'zbekona Flappy Bird", tagline: "Windows va Android uchun o'yin" },
+      ru: { title: 'Flappy Bird по-узбекски', tagline: 'Игра для Windows и Android' },
+      en: { title: 'Uzbek-style Flappy Bird', tagline: 'A game for Windows and Android' }
+    }
   }
 ]
 
@@ -995,8 +1002,10 @@ const EMPTY_CONTENT = { title: '', tagline: '', role: '', problem: '', solution:
 function normalize(p) {
   return {
     featured: false,
+    brief: false,
     cover: null,
     screenshots: [],
+    related: [],
     ...p,
     links: { live: null, github: null, ...p.links },
     stack: p.stack || [],
@@ -1019,3 +1028,16 @@ export function catalogOrder(list = projects) {
   const rank = (p) => (p.featured ? FEATURED_ORDER.indexOf(p.slug) : FEATURED_ORDER.length + p.order)
   return [...list].sort((a, b) => rank(a) - rank(b))
 }
+
+// "Related projects" on a project page: the hand-picked `related` list, or up
+// to `limit` other projects from the same category when it is left out.
+export function relatedProjects(project, limit = 3) {
+  if (project.related.length) return project.related.map(findProject).filter(Boolean)
+  return catalogOrder(projects.filter((p) => p.category === project.category && p !== project)).slice(0, limit)
+}
+
+// { all: 27, government: 11, … } for the /projects filter chips.
+export const categoryCounts = projects.reduce(
+  (counts, p) => ({ ...counts, [p.category]: counts[p.category] + 1 }),
+  { all: projects.length, ...Object.fromEntries(CATEGORIES.map((c) => [c, 0])) }
+)
