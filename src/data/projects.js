@@ -591,7 +591,7 @@ const raw = [
     related: ['my-fairtech', 'fairtech'],
     content: {
       uz: {
-        title: 'Pharm Info — dorixonalar monitoringi',
+        title: 'Pharm Info — dori narxlari nazorati',
         tagline: 'Dorixonalarda oshirib sotilgan dori narxlarini soliq cheki orqali aniqlash',
         problem: "Iste'molchi dorini qimmat narxda sotib olganini sezsa ham, buni isbotlash va pulini qaytarib olish qiyin edi.",
         solution: "Iste'molchi soliq chekidagi QR kodni skanerlaydi. Tizim chekni soliq tizimi orqali tekshiradi va qaysi dorida narx qanchaga oshirilganini aniqlaydi.",
@@ -600,11 +600,11 @@ const raw = [
           'QR kodli soliq chekini tekshirish',
           "Har bir dori bo'yicha oshirilgan narx va farq",
           "Fairtech ichidagi ish qo'zg'atish jarayoniga ulangan",
-          "Iste'molchilar uchun my.fairtech.uz orqali ochiq"
+          "Iste'molchi murojaati my.fairtech.uz orqali qabul qilinadi, ko'rib chiqish ichki tizimda"
         ]
       },
       ru: {
-        title: 'Pharm Info — мониторинг аптек',
+        title: 'Pharm Info — контроль цен на лекарства',
         tagline: 'Выявление завышенных цен на лекарства в аптеках по фискальному чеку',
         problem: 'Даже заметив, что лекарство продали дороже, потребителю было сложно это доказать и вернуть деньги.',
         solution: 'Потребитель сканирует QR-код фискального чека. Система проверяет чек через налоговую систему и определяет, на какие лекарства и насколько завышена цена.',
@@ -613,11 +613,11 @@ const raw = [
           'Проверка фискального чека по QR-коду',
           'Завышенная цена и разница по каждому лекарству',
           'Связан с процессом возбуждения дел внутри Fairtech',
-          'Доступен потребителям через my.fairtech.uz'
+          'Обращение потребителя принимается через my.fairtech.uz, рассмотрение — во внутренней системе'
         ]
       },
       en: {
-        title: 'Pharm Info — pharmacy monitoring',
+        title: 'Pharm Info — medicine price control',
         tagline: 'Detecting overpriced medicines in pharmacies from the fiscal receipt',
         problem: 'Even when a consumer noticed a medicine was overpriced, proving it and getting the money back was difficult.',
         solution: 'The consumer scans the QR code on the fiscal receipt. The system verifies the receipt through the tax system and identifies which medicines were overpriced and by how much.',
@@ -626,7 +626,7 @@ const raw = [
           'Fiscal receipt verification by QR code',
           'Overpriced amount and difference per medicine',
           'Connected to the case-opening workflow inside Fairtech',
-          'Open to consumers through my.fairtech.uz'
+          'Consumer reports come in through my.fairtech.uz; review happens in the internal system'
         ]
       }
     }
@@ -1567,17 +1567,17 @@ const raw = [
       uz: {
         title: 'Lumeria',
         tagline: 'Foto, video, PDF va taklifnomalar uchun bepul onlayn vositalar',
-        summary: "Universal foto va video muharrir: tahrirlashdan tashqari ko'plab qo'shimcha imkoniyatlarni bitta ilovada jamlaydi. Loyiha ishlab chiqilmoqda, reliz tayyorlanmoqda."
+        summary: "Onlayn vositalar to'plami: foto va video muharrir, PDF, taklifnomalar va boshqa ko'plab imkoniyatlar bitta platformada. Loyiha ishlab chiqilmoqda, reliz tayyorlanmoqda."
       },
       ru: {
         title: 'Lumeria',
         tagline: 'Бесплатные онлайн-инструменты для фото, видео, PDF и приглашений',
-        summary: 'Универсальный фото- и видеоредактор: помимо редактирования объединяет множество дополнительных возможностей в одном приложении. Проект в разработке, готовится релиз.'
+        summary: 'Набор онлайн-инструментов: фото- и видеоредактор, PDF, приглашения и множество других возможностей на одной платформе. Проект в разработке, готовится релиз.'
       },
       en: {
         title: 'Lumeria',
         tagline: 'Free online tools for photos, video, PDFs and invitations',
-        summary: 'A universal photo and video editor that combines editing with many additional features in one app. In development, with a release being prepared.'
+        summary: 'A set of online tools — photo and video editor, PDF, invitations and many more — on one platform. In development, with a release being prepared.'
       }
     }
   },
