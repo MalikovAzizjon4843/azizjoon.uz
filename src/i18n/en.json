@@ -150,8 +150,6 @@
     "result": "Result",
     "highlights": "Key work",
     "gallery": "Screenshots",
-    "shots_soon": "Screenshots coming soon",
-    "shots_soon_text": "Screenshots with personal data blurred are on their way.",
     "cover_alt": "{title} — cover",
     "shot_alt": "{title} — screenshot {n}",
     "shot_open": "Enlarge screenshot {n}",

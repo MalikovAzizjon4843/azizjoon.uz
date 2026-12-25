@@ -36,7 +36,8 @@ To add a project:
 1. Add an object to the list with a unique `slug` (lowercase, `a-z0-9-`), an
    `order`, `category`, `status`, `year` and `stack`.
 2. Fill `content.uz`, `content.ru` and `content.en`. Only `title` is required;
-   empty `problem` / `solution` / `result` / `highlights` are simply not shown.
+   empty `summary` / `problem` / `solution` / `result` / `highlights` are simply
+   not shown. `summary` is one paragraph under the page header.
 3. To show it in the home carousel, set `featured: true` **and** add the slug to
    `FEATURED_ORDER` (that list sets the carousel order).
 4. Create `public/projects/<slug>/` for its images (see below).
@@ -47,6 +48,10 @@ Optional fields:
 - `related: ['slug', …]` — the "Related projects" block on the project page.
   Left out, the page shows up to three projects from the same category.
 - `brief: true` — a short project: a smaller card on `/projects` and a compact page.
+
+A project without a `cover` gets a compact glass header instead of a cover
+frame, and a project without `screenshots` has no gallery section. Cards on the
+home carousel and `/projects` show the cover when there is one.
 
 `npm run build` regenerates `public/sitemap.xml` from the catalog first and
 fails if the catalog is inconsistent (duplicate slugs, unknown category or

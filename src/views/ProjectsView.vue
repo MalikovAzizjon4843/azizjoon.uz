@@ -12,7 +12,7 @@
 
     <ul class="projects__grid">
       <li v-for="p in visible" :key="p.slug">
-        <ProjectCard :project="p" heading-tag="h2" :max-tags="4" />
+        <ProjectCard :project="p" heading-tag="h2" :max-tags="p.brief ? 3 : 4" :compact="p.brief" />
       </li>
     </ul>
   </main>

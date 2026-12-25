@@ -20,11 +20,15 @@
 //   brief: true,                      // optional: a short project — smaller card
 //                                     // and a compact page
 //   content: {
-//     uz: { title, tagline, role, problem, solution, result, highlights: [] },
+//     uz: { title, tagline, role, summary, problem, solution, result, highlights: [] },
 //     ru: { ... },
 //     en: { ... }
 //   }
 // }
+//
+// Only `title` is required. `summary` is one optional paragraph under the page
+// header (the main text of a brief project). A page without a cover gets a
+// compact glass header instead; without screenshots it has no gallery.
 //
 // Never put server IPs, database names, usernames, tokens, client contacts or
 // internal domains here — everything in this file is public.
@@ -298,6 +302,7 @@ const raw = [
   {
     slug: 'my-fairtech',
     order: 6,
+    brief: true,
     category: 'government',
     status: 'live',
     year: '2024',
@@ -467,6 +472,7 @@ const raw = [
   {
     slug: 'pharm-info',
     order: 11,
+    brief: true,
     category: 'government',
     status: 'internal',
     year: '2024',
@@ -482,6 +488,7 @@ const raw = [
   {
     slug: 'teda-crm',
     order: 20,
+    brief: true,
     category: 'company',
     status: 'done',
     year: '2022 — 2023',
@@ -496,6 +503,7 @@ const raw = [
   {
     slug: 'teda-web',
     order: 21,
+    brief: true,
     category: 'company',
     status: 'live',
     year: '2022 — 2023',
@@ -510,6 +518,7 @@ const raw = [
   {
     slug: 'ibrat',
     order: 22,
+    brief: true,
     category: 'company',
     status: 'live',
     year: '2023',
@@ -1116,6 +1125,7 @@ const raw = [
   {
     slug: 'lumeria',
     order: 44,
+    brief: true,
     category: 'personal',
     status: 'in-progress',
     year: '2026',
@@ -1129,6 +1139,7 @@ const raw = [
   {
     slug: 'azizjoon',
     order: 45,
+    brief: true,
     category: 'personal',
     status: 'live',
     year: '2026',
@@ -1186,6 +1197,7 @@ const raw = [
   {
     slug: 'gpt-bot',
     order: 47,
+    brief: true,
     category: 'personal',
     status: 'done',
     year: '', // not provided yet
@@ -1277,6 +1289,7 @@ const raw = [
   {
     slug: 'uzbek-stt',
     order: 52,
+    brief: true,
     category: 'lab',
     status: 'done',
     year: '2025',
@@ -1290,6 +1303,7 @@ const raw = [
   {
     slug: 'flappy-bird',
     order: 53,
+    brief: true,
     category: 'lab',
     status: 'done',
     year: '2026',
@@ -1315,7 +1329,9 @@ const raw = [
   }
 ]
 
-const EMPTY_CONTENT = { title: '', tagline: '', role: '', problem: '', solution: '', result: '', highlights: [] }
+const EMPTY_CONTENT = {
+  title: '', tagline: '', role: '', summary: '', problem: '', solution: '', result: '', highlights: []
+}
 
 function normalize(p) {
   return {
@@ -1341,9 +1357,13 @@ export function findProject(slug) {
   return projects.find((p) => p.slug === slug) || null
 }
 
-// Catalog order for /projects: featured (carousel order) first, then the rest by `order`.
+// Catalog order for /projects: featured (carousel order) first, then the rest by
+// `order`, with brief projects last so their smaller cards share rows.
 export function catalogOrder(list = projects) {
-  const rank = (p) => (p.featured ? FEATURED_ORDER.indexOf(p.slug) : FEATURED_ORDER.length + p.order)
+  const rank = (p) => {
+    if (p.featured) return FEATURED_ORDER.indexOf(p.slug)
+    return FEATURED_ORDER.length + p.order + (p.brief ? 1000 : 0)
+  }
   return [...list].sort((a, b) => rank(a) - rank(b))
 }
 

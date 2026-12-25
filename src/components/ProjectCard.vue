@@ -1,5 +1,15 @@
 <template>
   <article class="card glass glass--regular" :class="{ 'card--compact': compact }">
+    <img
+      v-if="showCover"
+      class="card__cover"
+      :src="project.cover"
+      :alt="text(project, 'title')"
+      :width="SHOT_SIZE.width"
+      :height="SHOT_SIZE.height"
+      loading="lazy"
+      decoding="async"
+    />
     <div class="card__top">
       <span>{{ years(project) }}</span>
       <span class="pill">{{ t(`status.${project.status}`) }}</span>
@@ -20,10 +30,12 @@
 </template>
 
 <script setup>
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { SHOT_SIZE } from '@/data/projects'
 import { useProjectText } from '@/composables/useProjects'
 
-defineProps({
+const props = defineProps({
   project: { type: Object, required: true },
   headingTag: { type: String, default: 'h3' },
   maxTags: { type: Number, default: 3 },
@@ -33,6 +45,8 @@ defineProps({
 
 const { t } = useI18n()
 const { text, years } = useProjectText()
+// Compact cards stay text-only; a project without a cover keeps the text card.
+const showCover = computed(() => !!props.project.cover && !props.compact)
 </script>
 
 <style scoped lang="scss">
@@ -48,6 +62,18 @@ const { text, years } = useProjectText()
     outline: 2px solid var(--accent-deep);
     outline-offset: 3px;
   }
+}
+
+// 16:10 cover, inset 10px from the card edge (the card padding is 30px).
+.card__cover {
+  display: block;
+  width: calc(100% + 40px);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  margin: -20px -20px 22px;
+  border-radius: 20px;
+  object-fit: cover;
 }
 
 .card--compact {
@@ -142,6 +168,11 @@ const { text, years } = useProjectText()
   .card {
     padding: 24px;
     min-height: 290px;
+  }
+
+  .card__cover {
+    width: calc(100% + 28px);
+    margin: -14px -14px 20px;
   }
 
   .card__title {
