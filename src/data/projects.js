@@ -584,15 +584,51 @@ const raw = [
   {
     slug: 'pharm-info',
     order: 11,
-    brief: true,
     category: 'government',
     status: 'internal',
     year: '2024',
     stack: ['Vue.js', 'Spring Boot', 'PostgreSQL'],
+    related: ['my-fairtech', 'fairtech'],
     content: {
-      uz: { title: 'Pharm Info — dorixonalar monitoringi', tagline: "Respublika bo'ylab dorixonalar faoliyatini kuzatish tizimi" },
-      ru: { title: 'Pharm Info — мониторинг аптек', tagline: 'Система мониторинга деятельности аптек по всей республике' },
-      en: { title: 'Pharm Info — pharmacy monitoring', tagline: 'Nationwide pharmacy activity monitoring system' }
+      uz: {
+        title: 'Pharm Info — dori narxlari nazorati',
+        tagline: 'Dorixonalarda oshirib sotilgan dori narxlarini soliq cheki orqali aniqlash',
+        problem: "Iste'molchi dorini qimmat narxda sotib olganini sezsa ham, buni isbotlash va pulini qaytarib olish qiyin edi.",
+        solution: "Iste'molchi soliq chekidagi QR kodni skanerlaydi. Tizim chekni soliq tizimi orqali tekshiradi va qaysi dorida narx qanchaga oshirilganini aniqlaydi.",
+        result: "Aniqlangan holat bo'yicha Raqobat qo'mitasi subyektga nisbatan ish qo'zg'atadi, iste'molchiga ortiqcha undirilgan pul qaytariladi.",
+        highlights: [
+          'QR kodli soliq chekini tekshirish',
+          "Har bir dori bo'yicha oshirilgan narx va farq",
+          "Fairtech ichidagi ish qo'zg'atish jarayoniga ulangan",
+          "Iste'molchi murojaati my.fairtech.uz orqali qabul qilinadi, ko'rib chiqish ichki tizimda"
+        ]
+      },
+      ru: {
+        title: 'Pharm Info — контроль цен на лекарства',
+        tagline: 'Выявление завышенных цен на лекарства в аптеках по фискальному чеку',
+        problem: 'Даже заметив, что лекарство продали дороже, потребителю было сложно это доказать и вернуть деньги.',
+        solution: 'Потребитель сканирует QR-код фискального чека. Система проверяет чек через налоговую систему и определяет, на какие лекарства и насколько завышена цена.',
+        result: 'По выявленному случаю Комитет по конкуренции возбуждает дело в отношении субъекта, а потребителю возвращают излишне взысканные деньги.',
+        highlights: [
+          'Проверка фискального чека по QR-коду',
+          'Завышенная цена и разница по каждому лекарству',
+          'Связан с процессом возбуждения дел внутри Fairtech',
+          'Обращение потребителя принимается через my.fairtech.uz, рассмотрение — во внутренней системе'
+        ]
+      },
+      en: {
+        title: 'Pharm Info — medicine price control',
+        tagline: 'Detecting overpriced medicines in pharmacies from the fiscal receipt',
+        problem: 'Even when a consumer noticed a medicine was overpriced, proving it and getting the money back was difficult.',
+        solution: 'The consumer scans the QR code on the fiscal receipt. The system verifies the receipt through the tax system and identifies which medicines were overpriced and by how much.',
+        result: 'For each detected case the Competition Committee opens proceedings against the business, and the overcharged amount is refunded to the consumer.',
+        highlights: [
+          'Fiscal receipt verification by QR code',
+          'Overpriced amount and difference per medicine',
+          'Connected to the case-opening workflow inside Fairtech',
+          'Consumer reports come in through my.fairtech.uz; review happens in the internal system'
+        ]
+      }
     }
   },
 
@@ -607,9 +643,21 @@ const raw = [
     links: { github: 'https://github.com/TEDA-LLC/ourSystem' },
     stack: ['Java', 'Spring', 'PostgreSQL'],
     content: {
-      uz: { title: 'TEDA CRM', tagline: 'Mijozlar va buyurtmalar boshqaruvi' },
-      ru: { title: 'TEDA CRM', tagline: 'Управление клиентами и заказами' },
-      en: { title: 'TEDA CRM', tagline: 'Customer and order management' }
+      uz: {
+        title: 'TEDA CRM',
+        tagline: 'Mijozlar va buyurtmalar boshqaruvi',
+        summary: "Texno Dargoh'ning ichki CRM tizimi: mijozlar va buyurtmalarni yuritish. Backend qismida Java va Spring bilan ishlaganman (2022–2023). Tizim hozir ishlatilmaydi."
+      },
+      ru: {
+        title: 'TEDA CRM',
+        tagline: 'Управление клиентами и заказами',
+        summary: 'Внутренняя CRM-система Texno Dargoh: учёт клиентов и заказов. Работал над backend-частью на Java и Spring (2022–2023). Сейчас система не используется.'
+      },
+      en: {
+        title: 'TEDA CRM',
+        tagline: 'Customer and order management',
+        summary: "Texno Dargoh's internal CRM for managing customers and orders. I worked on the backend in Java and Spring (2022–2023). The system is no longer in use."
+      }
     }
   },
   {
@@ -619,12 +667,23 @@ const raw = [
     category: 'company',
     status: 'stopped',
     year: '2022 — 2023',
-    links: { live: 'https://teda.uz' },
     stack: ['Java', 'Spring', 'Thymeleaf', 'Telegram Bot API'],
     content: {
-      uz: { title: 'teda.uz va Telegram bot', tagline: 'Korporativ sayt va mijozlar bilan aloqa boti' },
-      ru: { title: 'teda.uz и Telegram-бот', tagline: 'Корпоративный сайт и бот для связи с клиентами' },
-      en: { title: 'teda.uz and Telegram bot', tagline: 'Corporate website and a customer contact bot' }
+      uz: {
+        title: 'teda.uz va Telegram bot',
+        tagline: 'Korporativ sayt va mijozlar bilan aloqa boti',
+        summary: "Texno Dargoh'ning korporativ sayti va mijozlar bilan aloqa uchun Telegram bot (2022–2023). Men ishlagan versiya hozir ishlamaydi."
+      },
+      ru: {
+        title: 'teda.uz и Telegram-бот',
+        tagline: 'Корпоративный сайт и бот для связи с клиентами',
+        summary: 'Корпоративный сайт Texno Dargoh и Telegram-бот для связи с клиентами (2022–2023). Версия, над которой я работал, сейчас не работает.'
+      },
+      en: {
+        title: 'teda.uz and Telegram bot',
+        tagline: 'Corporate website and a customer contact bot',
+        summary: "Texno Dargoh's corporate website and a Telegram bot for customer contact (2022–2023). The version I worked on is no longer running."
+      }
     }
   },
   {
@@ -636,9 +695,21 @@ const raw = [
     year: '2023',
     stack: ['Java', 'Spring', 'Telegram Bot API'],
     content: {
-      uz: { title: 'Ibrat Club', tagline: 'Tadbirlarni tashkil qilish platformasi va Telegram bot' },
-      ru: { title: 'Ibrat Club', tagline: 'Платформа организации мероприятий и Telegram-бот' },
-      en: { title: 'Ibrat Club', tagline: 'Event organization platform and Telegram bot' }
+      uz: {
+        title: 'Ibrat Club',
+        tagline: 'Tadbirlarni tashkil qilish platformasi va Telegram bot',
+        summary: "Texno Dargoh'da ishlagan davrimda (2022–2023) qurilgan tadbirlarni tashkil qilish platformasi va unga ulangan Telegram bot. Loyiha hozir ishlamaydi."
+      },
+      ru: {
+        title: 'Ibrat Club',
+        tagline: 'Платформа организации мероприятий и Telegram-бот',
+        summary: 'Платформа для организации мероприятий и связанный с ней Telegram-бот, созданные во время работы в Texno Dargoh (2022–2023). Сейчас проект не работает.'
+      },
+      en: {
+        title: 'Ibrat Club',
+        tagline: 'Event organization platform and Telegram bot',
+        summary: 'An event-organising platform with a connected Telegram bot, built during my time at Texno Dargoh (2022–2023). The project is no longer running.'
+      }
     }
   },
 
@@ -1493,9 +1564,21 @@ const raw = [
     year: '2026',
     stack: [],
     content: {
-      uz: { title: 'Lumeria', tagline: 'Foto, video, PDF va taklifnomalar uchun bepul onlayn vositalar' },
-      ru: { title: 'Lumeria', tagline: 'Бесплатные онлайн-инструменты для фото, видео, PDF и приглашений' },
-      en: { title: 'Lumeria', tagline: 'Free online tools for photos, video, PDFs and invitations' }
+      uz: {
+        title: 'Lumeria',
+        tagline: 'Foto, video, PDF va taklifnomalar uchun bepul onlayn vositalar',
+        summary: "Onlayn vositalar to'plami: foto va video muharrir, PDF, taklifnomalar va boshqa ko'plab imkoniyatlar bitta platformada. Loyiha ishlab chiqilmoqda, reliz tayyorlanmoqda."
+      },
+      ru: {
+        title: 'Lumeria',
+        tagline: 'Бесплатные онлайн-инструменты для фото, видео, PDF и приглашений',
+        summary: 'Набор онлайн-инструментов: фото- и видеоредактор, PDF, приглашения и множество других возможностей на одной платформе. Проект в разработке, готовится релиз.'
+      },
+      en: {
+        title: 'Lumeria',
+        tagline: 'Free online tools for photos, video, PDFs and invitations',
+        summary: 'A set of online tools — photo and video editor, PDF, invitations and many more — on one platform. In development, with a release being prepared.'
+      }
     }
   },
   {
@@ -1658,9 +1741,21 @@ const raw = [
     year: '2025',
     stack: ['JavaScript', 'Transformers.js', 'WebAssembly'],
     content: {
-      uz: { title: "Oflayn o'zbekcha nutqni matnga aylantirish", tagline: "Whisper modeli to'liq brauzerda, serversiz" },
-      ru: { title: 'Офлайн-распознавание узбекской речи', tagline: 'Модель Whisper полностью в браузере, без сервера' },
-      en: { title: 'Offline Uzbek speech-to-text', tagline: 'The Whisper model running entirely in the browser, no server' }
+      uz: {
+        title: "Oflayn o'zbekcha nutqni matnga aylantirish",
+        tagline: "Whisper modeli to'liq brauzerda, serversiz",
+        summary: "Brauzerda oflayn ishlaydigan o'zbekcha nutqni matnga aylantirish vositasi: bitta HTML fayl, Whisper modeli asosida."
+      },
+      ru: {
+        title: 'Офлайн-распознавание узбекской речи',
+        tagline: 'Модель Whisper полностью в браузере, без сервера',
+        summary: 'Инструмент для распознавания узбекской речи, работающий офлайн в браузере: один HTML-файл на основе модели Whisper.'
+      },
+      en: {
+        title: 'Offline Uzbek speech-to-text',
+        tagline: 'The Whisper model running entirely in the browser, no server',
+        summary: 'An offline, in-browser Uzbek speech-to-text tool: a single HTML file built on the Whisper model.'
+      }
     }
   },
   {
